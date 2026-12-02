@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neutreeno Performance</title>
   <link rel="icon" href="assets/logo-mark.jpg">
-  <!-- Switzer: the design system's stand-in for the brand typeface. Falls back to system fonts when offline. -->
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+  <!-- The design system's typeface is Söhne (licensed, so not bundled here). It is used where installed;
+       otherwise Switzer stands in, then system fonts when offline. -->
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="theme.js"></script>
   <script src="gate.js"></script>
@@ -42,7 +43,8 @@
   <div class="layout">
     <aside class="rail">
       <a class="rail-logo" href="#/" aria-label="Neutreeno performance home">
-        <img src="assets/logo-wordmark-white.jpg" alt="Neutreeno">
+        <img class="logo-light" src="assets/logo-wordmark-ink.svg" alt="Neutreeno">
+        <img class="logo-dark" src="assets/logo-wordmark.svg" alt="">
       </a>
       <div class="rail-product">Performance</div>
       <nav class="sidenav" id="sidenav"></nav>

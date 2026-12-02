@@ -810,8 +810,7 @@ ${L}: I will get you a decision by the end of next week.`;
     return `
       <div class="page-head"><h1>Scorecard & talent bar</h1><div class="muted">The Neutreeno performance framework every review uses.</div></div>
       <div class="card">
-        <div class="spread"><div><h2 style="margin:0">Scorecard version</h2>
-          <div class="muted small">${window.SCORECARD.version === 'simple' ? 'Using the simplified scorecard: shorter, plain-English wording and fewer lines.' : 'Using the original scorecard, exactly as in the spreadsheet.'} This changes the whole app, in this browser only.</div></div>
+        <div class="spread"><h2 style="margin:0">Scorecard version</h2>
           <label class="row">Version <select data-action="fw-version">
             <option value="simple" ${window.SCORECARD.version === 'simple' ? 'selected' : ''}>Simplified</option>
             <option value="original" ${window.SCORECARD.version === 'original' ? 'selected' : ''}>Original</option>

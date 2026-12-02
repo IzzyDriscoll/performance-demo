@@ -269,6 +269,33 @@ details summary { cursor: pointer; color: var(--ink-accent); font-size: var(--ty
 .levels-list li { display: grid; grid-template-columns: 110px 1fr; gap: var(--space-3); padding: var(--space-2) 0; font-size: var(--type-3); border-top: 1px solid var(--divider); color: var(--ink-default); }
 .progress { height: 4px; background: var(--fill-subtle); border-radius: var(--radius-pill); overflow: hidden; }
 .progress > div { height: 100%; background: var(--action-primary); border-radius: var(--radius-pill); transition: width var(--duration-base) var(--ease-standard); }
+
+/* OKR tracker: overall completion beside a split by level */
+.okr-tracker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-6); align-items: center; }
+.eyebrow { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-subtle); }
+.okr-pct { font-size: 48px; font-weight: 300; line-height: 1.1; color: var(--ink-strong); margin: var(--space-1) 0 var(--space-2); }
+.okr-pct span { font-size: 24px; color: var(--ink-subtle); margin-left: 2px; }
+.okr-bar { height: 8px; margin-bottom: var(--space-2); }
+.okr-statuses { margin-top: var(--space-3); gap: var(--space-2); }
+.okr-levels { display: grid; gap: var(--space-4); }
+.okr-level .spread { margin-bottom: var(--space-1); }
+/* Objectives: one card each, key results listed underneath */
+.objective-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); margin-bottom: var(--space-3); }
+.objective-head h2 { margin: var(--space-1) 0 var(--space-2); }
+.objective-pct { width: 180px; flex-shrink: 0; text-align: right; }
+.objective-pct b { display: block; font-size: 28px; font-weight: 300; line-height: 1.1; color: var(--ink-strong); margin-bottom: var(--space-2); }
+.objective-pct .progress { height: 6px; }
+.objective td:first-child { width: 44%; }
+.kr-progress { width: 200px; }
+.kr-progress input { width: 64px; min-height: var(--control-sm); }
+.objective-actions { margin-top: var(--space-3); gap: var(--space-4); }
+.okr-team { margin: var(--space-6) 0 var(--space-3); font-size: var(--type-6, 20px); font-weight: 400; }
+.kr-form { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--hairline); }
+.conf-select { min-height: var(--control-sm); font-size: var(--type-3); font-weight: 500; border-color: transparent; background: var(--fill-subtle); }
+.conf-select.green { background: var(--status-success-bg); color: var(--status-success-ink); }
+.conf-select.amber { background: var(--status-warning-bg); color: var(--status-warning-ink); }
+.conf-select.red { background: var(--status-danger-bg); color: var(--status-danger-ink); }
+@media (max-width: 760px) { .okr-tracker { grid-template-columns: 1fr; } .objective-head { flex-direction: column; } .objective-pct { width: 100%; text-align: left; } }
 .verdict { font-weight: 400; }
 .verdict.Underperformer { color: var(--status-danger-ink); }
 .verdict.A-player { color: var(--status-success-ink); }

@@ -6,7 +6,8 @@
   const FW = window.FRAMEWORK;
   const LEVELS = FW.levels;
   const STORE = 'neutreeno-performance-demo-v1';
-  const ui = { onlyDiffs: false, goalFilter: null, showGoalForm: false, meetingDraft: null, fwRole: 'ops' };
+  const OKR_DEMO_VERSION = 3; // bump when the demo OKRs in data/demo-data.js change
+  const ui = { onlyDiffs: false, okrForm: null, okrTeam: null, meetingDraft: null, fwRole: 'ops' };
   let state = loadState();
   let lastHash = null;
 
@@ -14,10 +15,19 @@
   function loadState() {
     try {
       const s = JSON.parse(localStorage.getItem(STORE));
-      if (s && s.version === 4) return s;
+      if (s && s.version === 4) {
+        // Older saved data has flat goals; swap in the demo OKRs (objectives with key results).
+        // Saved data from before OKRs (or with older demo OKRs) gets the current demo OKRs.
+        if (!s.objectives || s.okrDemo !== OKR_DEMO_VERSION) { s.objectives = window.buildDemoState(window.FRAMEWORKS.original).objectives; s.okrDemo = OKR_DEMO_VERSION; delete s.goals; }
+        // Keep job titles, teams and reporting lines in step with the people list, without resetting the demo.
+        s.people.forEach((p) => { const d = window.DEMO_PEOPLE.find((x) => x.id === p.id); if (d) Object.assign(p, { title: d.title, team: d.team, leadId: d.leadId }); });
+        localStorage.setItem(STORE, JSON.stringify(s));
+        return s;
+      }
     } catch (e) { /* fall through to demo data */ }
     // Built from the original scorecard (which contains every line) so demo reviews are complete in either version.
     const fresh = window.buildDemoState(window.FRAMEWORKS.original);
+    fresh.okrDemo = OKR_DEMO_VERSION;
     localStorage.setItem(STORE, JSON.stringify(fresh));
     return fresh;
   }
@@ -213,7 +223,7 @@
     if (hasScorecard(p)) items.push(['', 'My review']);
     if (isLead(p.id)) items.push(['team', 'My team']);
     if (isOps(p.id)) items.push(['all', 'All reviews']);
-    items.push(['goals', 'Goals']);
+    items.push(['goals', 'OKRs']);
     items.push(['one-on-ones', '1:1 notes']);
     const top = parts[0] || '';
     const activeFor = (k) => {
@@ -421,7 +431,7 @@
     return `
       <div class="page-head"><h1>Hi ${esc(firstName(p))}</h1><div class="muted">${esc(p.title)}${tl ? ' · Team lead: ' + esc(tl.name) : ''}</div></div>
       <div class="card"><h2>No scorecard for your role yet</h2>
-        <p style="margin:0">Scorecards exist for Operations, Software and Carbon roles so far. Yours will appear here once it's added. In the meantime you can use Goals and 1:1 notes.</p></div>`;
+        <p style="margin:0">Scorecards exist for Operations, Software and Carbon roles so far. Yours will appear here once it's added. In the meantime you can use OKRs and 1:1 notes.</p></div>`;
   }
   function countDiffs(p, self, lead) {
     let diff = 0, big = 0, total = 0;
@@ -626,63 +636,129 @@
       ${feedback}`;
   }
 
+  // ---- OKRs: objectives with key results.
+  // Viewing: everyone sees their own team's; Ops and the CEO see every team's (read-only for teams that aren't theirs).
+  // Changing: only a team's leads, and only for their own team. Nobody can update a key result they own themselves;
+  // a key result owned by a lead is updated by that person's own lead instead (even from another team).
+  // Exceptions: the CEO, and anyone marked updatesOwnOkrs in the people list, can update their own.
+  const CONFIDENCE = { on: ['green', 'On track'], risk: ['amber', 'At risk'], off: ['red', 'Off track'] };
+  const OKR_QUARTER = 'Q4 2026';
+  const krPct = (k) => Math.max(0, Math.min(100, Math.round(Number(k.progress) || 0)));
+  const avgPct = (krs) => (krs.length ? Math.round(krs.reduce((t, k) => t + krPct(k), 0) / krs.length) : 0);
+  const leadsTeam = (v) => isLead(v.id) || v.seniority === 'Lead';
+  const seesAllOkrs = (v) => isOps(v.id) || !v.leadId; // Ops access, or the CEO (top of the tree)
+  const okrTeams = () => [...new Set(state.people.map((p) => p.team))];
+  const visibleTeams = (v) => (seesAllOkrs(v) ? okrTeams() : [v.team]);
+  const canManageObjective = (o) => { const v = me(); return o.team === v.team && leadsTeam(v); };
+  const canDeleteKr = (o, k) => canManageObjective(o) && k.ownerId !== me().id;
+  // Read from the people list itself, so it also applies to demo data already saved in someone's browser.
+  const updatesOwnOkrs = (v) => !v.leadId || !!(window.DEMO_PEOPLE.find((p) => p.id === v.id) || {}).updatesOwnOkrs;
+  const canUpdateKr = (o, k) => canDeleteKr(o, k) || isDirectLead(me().id, k.ownerId) || (k.ownerId === me().id && updatesOwnOkrs(me()));
+  const findObjective = (id) => state.objectives.find((o) => o.id === id && visibleTeams(me()).includes(o.team));
+
   function viewGoals() {
     const v = me();
-    const reps = reportsOf(v.id).map((p) => p.id);
-    if (!ui.goalFilter) ui.goalFilter = isLead(v.id) ? 'team' : 'mine';
-    const filters = [['mine', 'Mine'], ...(isLead(v.id) ? [['team', 'My team']] : []), ['company', 'Company'], ['all', 'All']];
-    const goals = state.goals.filter((g) => {
-      if (ui.goalFilter === 'mine') return g.ownerId === v.id;
-      if (ui.goalFilter === 'team') return g.ownerId === v.id || reps.includes(g.ownerId);
-      if (ui.goalFilter === 'company') return g.level === 'Company';
-      return true;
-    });
-    const canUpdate = (g) => g.ownerId === v.id || reps.includes(g.ownerId);
-    const rows = goals.map((g) => {
-      const pct = goalPct(g);
-      const st = pct >= 100 ? ['green', 'Achieved'] : pct >= 60 ? ['blue', 'On track'] : pct >= 30 ? ['amber', 'At risk'] : ['red', 'Off track'];
-      const owner = person(g.ownerId);
-      const u = esc(g.unit);
-      return `<tr>
-        <td><b>${esc(g.title)}</b></td>
-        <td><span class="chip">${esc(g.level)}</span></td>
-        <td>${esc(owner ? owner.name : '')}</td>
-        <td style="width:170px"><div class="row small"><div class="progress" style="flex:1"><div style="width:${pct}%"></div></div>${pct}%</div></td>
-        <td class="small" style="white-space:nowrap">${g.start}${u} → ${canUpdate(g) ? `<input type="number" step="any" style="width:80px" value="${g.current}" data-bind="goal-current" data-id="${g.id}">` : `<b>${g.current}</b>`}${u} → ${g.target}${u}</td>
-        <td class="small">${fmtDate(g.due)}</td>
-        <td><span class="chip ${st[0]}">${st[1]}</span></td>
-        <td>${g.ownerId === v.id ? `<button class="link small" data-action="delete-goal" data-id="${g.id}">Delete</button>` : ''}</td>
-      </tr>`;
-    }).join('');
-    const owners = [v, ...reportsOf(v.id)];
-    const form = ui.showGoalForm ? `
-      <div class="card"><h3>New goal</h3>
-        <div class="field"><label>Goal</label><input type="text" id="g-title" placeholder="e.g. Monthly close within 5 working days"></div>
+    const all = seesAllOkrs(v);
+    const teams = visibleTeams(v);
+    if (!ui.okrTeam || !(ui.okrTeam === 'all' || teams.includes(ui.okrTeam))) ui.okrTeam = all ? 'all' : v.team;
+    const shown = ui.okrTeam === 'all' ? teams : [ui.okrTeam];
+    const objs = state.objectives.filter((o) => shown.includes(o.team));
+    const ownerOptions = (sel, team) => state.people.filter((p) => p.team === team).map((p) => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+    const objForm = ui.okrForm === 'objective' ? `
+      <div class="card"><h3>New objective</h3>
+        <div class="field"><label>Objective</label><input type="text" id="o-title" placeholder="e.g. Run a tight finance function"></div>
         <div class="form-grid">
-          <div><label>Level</label><select id="g-level"><option>Personal</option><option>Team</option><option>Company</option></select></div>
-          <div><label>Owner</label><select id="g-owner">${owners.map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select></div>
-          <div><label>Due</label><input type="date" id="g-due"></div>
-          <div><label>Unit (optional)</label><input type="text" id="g-unit" placeholder="%, £k, days…"></div>
-          <div><label>Start value</label><input type="number" step="any" id="g-start" value="0"></div>
-          <div><label>Current value</label><input type="number" step="any" id="g-current" value="0"></div>
-          <div><label>Target value</label><input type="number" step="any" id="g-target" value="100"></div>
+          <div><label>Owner</label><select id="o-owner">${ownerOptions(v.id, v.team)}</select></div>
+          <div><label>Type</label><select id="o-committed"><option value="1">Committed</option><option value="0">Aspirational</option></select></div>
         </div>
-        <div class="row" style="margin-top:12px"><button class="btn primary" data-action="add-goal">Add goal</button><button class="btn" data-action="toggle-goal-form">Cancel</button></div>
+        <div class="row" style="margin-top:12px"><button class="btn primary" data-action="add-objective">Add objective</button><button class="btn" data-action="okr-form" data-form="">Cancel</button></div>
       </div>` : '';
+    const card = (o) => {
+      const pct = avgPct(o.krs);
+      const owner = person(o.ownerId);
+      const manage = canManageObjective(o);
+      const rows = o.krs.map((k) => {
+        const kp = krPct(k);
+        const ko = person(k.ownerId);
+        const can = canUpdateKr(o, k);
+        const conf = CONFIDENCE[k.confidence];
+        return `<tr>
+          <td>${esc(k.title)}</td>
+          <td class="small">${esc(ko ? ko.name : '')}</td>
+          <td>${can
+            ? `<select class="conf-select ${conf ? conf[0] : ''}" data-bind="kr-confidence" data-o="${o.id}" data-k="${k.id}" aria-label="Confidence"><option value="">Not set</option>${Object.entries(CONFIDENCE).map(([key, c]) => `<option value="${key}" ${k.confidence === key ? 'selected' : ''}>${c[1]}</option>`).join('')}</select>`
+            : (conf ? `<span class="chip ${conf[0]}">${conf[1]}</span>` : '<span class="muted">Not set</span>')}</td>
+          <td class="kr-progress"><div class="row small"><div class="progress" style="flex:1"><div style="width:${kp}%"></div></div>
+            ${can ? `<input type="number" min="0" max="100" step="1" value="${kp}" data-bind="kr-progress" data-o="${o.id}" data-k="${k.id}" aria-label="Progress %">%` : `<b>${kp}%</b>`}</div></td>
+          <td>${canDeleteKr(o, k) ? `<button class="link small" data-action="delete-kr" data-o="${o.id}" data-k="${k.id}">Delete</button>` : ''}</td>
+        </tr>`;
+      }).join('');
+      const krForm = ui.okrForm === o.id ? `
+        <div class="kr-form">
+          <div class="form-grid">
+            <div style="grid-column:span 2"><label>Key result</label><input type="text" id="k-title" placeholder="e.g. Monthly close within 5 working days"></div>
+            <div><label>Owner</label><select id="k-owner">${ownerOptions(null, o.team)}</select></div>
+          </div>
+          <div class="row" style="margin-top:12px"><button class="btn primary small" data-action="add-kr" data-o="${o.id}">Add key result</button><button class="btn small" data-action="okr-form" data-form="">Cancel</button></div>
+        </div>` : '';
+      return `<div class="card objective">
+        <div class="objective-head">
+          <div>
+            <div class="eyebrow">Objective</div>
+            <h2>${esc(o.title)}</h2>
+            <div class="row small muted"><span class="chip ${o.committed ? 'blue' : ''}">${o.committed ? 'Committed' : 'Aspirational'}</span>${esc(owner ? owner.name : '')} · ${o.krs.length} key result${o.krs.length === 1 ? '' : 's'}</div>
+          </div>
+          <div class="objective-pct"><b>${pct}%</b><div class="progress"><div style="width:${pct}%"></div></div></div>
+        </div>
+        <table>
+          <tr><th>Key result</th><th>Owner</th><th>Confidence</th><th>Progress</th><th></th></tr>
+          ${rows || '<tr><td colspan="5" class="empty-state">No key results yet.</td></tr>'}
+        </table>
+        ${krForm}
+        ${manage ? `<div class="row objective-actions">${ui.okrForm === o.id ? '' : `<button class="link small" data-action="okr-form" data-form="${o.id}">+ Add key result</button>`}<button class="link small" data-action="delete-objective" data-o="${o.id}">Delete objective</button></div>` : ''}
+      </div>`;
+    };
+    // One section per team; the team heading only shows when more than one team is on screen.
+    const sections = shown.map((t) => {
+      const list = objs.filter((o) => o.team === t);
+      const head = shown.length > 1 ? `<h2 class="okr-team">${esc(t)} <span class="muted">· ${avgPct(list.flatMap((o) => o.krs))}%</span></h2>` : '';
+      return list.length ? head + list.map(card).join('') : (shown.length > 1 ? '' : `<div class="card empty-state">No OKRs for ${esc(t)} yet.</div>`);
+    }).join('');
+    const picker = all ? `<div class="row" style="margin-bottom:12px">${[['all', 'All teams'], ...teams.filter((t) => state.objectives.some((o) => o.team === t) || t === v.team).map((t) => [t, t === v.team ? t + ' (mine)' : t])]
+      .map(([k, l]) => `<button class="btn small ${ui.okrTeam === k ? 'primary' : ''}" data-action="okr-team" data-team="${esc(k)}">${esc(l)}</button>`).join('')}</div>` : '';
+    const sub = ui.okrTeam === 'all' ? 'Every team' : esc(ui.okrTeam);
+    const note = leadsTeam(v) ? 'Team leads update their team\'s key results.' : 'Your team lead updates these.';
     return `
-      <div class="page-head spread"><div><h1>Goals</h1><div class="muted">Company, team and personal goals. Update the current value as things move.</div></div>
-        ${ui.showGoalForm ? '' : '<button class="btn primary" data-action="toggle-goal-form">+ New goal</button>'}</div>
-      ${form}
-      <div class="row" style="margin-bottom:12px">${filters.map(([k, l]) => `<button class="btn small ${ui.goalFilter === k ? 'primary' : ''}" data-action="goal-filter" data-f="${k}">${l}</button>`).join('')}</div>
-      <div class="card" style="padding:6px 10px"><table>
-        <tr><th>Goal</th><th>Level</th><th>Owner</th><th>Progress</th><th>Start → Current → Target</th><th>Due</th><th>Status</th><th></th></tr>
-        ${rows || '<tr><td colspan="8" class="empty-state">No goals here yet.</td></tr>'}
-      </table></div>`;
+      <div class="page-head spread"><div><h1>OKRs</h1><div class="muted">${sub} · ${OKR_QUARTER}. ${note}</div></div>
+        ${leadsTeam(v) && ui.okrForm !== 'objective' ? '<button class="btn primary" data-action="okr-form" data-form="objective">+ New objective</button>' : ''}</div>
+      ${objForm}
+      ${picker}
+      ${okrTracker(objs, shown.length > 1 ? shown : null)}
+      ${sections}`;
   }
-  function goalPct(g) {
-    const span = g.target - g.start;
-    if (!span) return g.current === g.target ? 100 : 0;
-    return Math.max(0, Math.min(100, Math.round(((g.current - g.start) / span) * 100)));
+  // Team summary: overall completion (the average of every key result), confidence counts, and each objective's progress.
+  function okrTracker(objs, teams) {
+    const krs = objs.flatMap((o) => o.krs);
+    if (!krs.length) return '';
+    const overall = avgPct(krs);
+    const counts = Object.entries(CONFIDENCE).map(([key, c]) => [c, krs.filter((k) => k.confidence === key).length]).filter(([, n]) => n)
+      .map(([c, n]) => `<span class="chip ${c[0]}">${n} ${c[1].toLowerCase()}</span>`).join('');
+    const unset = krs.filter((k) => !CONFIDENCE[k.confidence]).length;
+    const bar = (label, p) => `<div class="okr-level"><div class="spread small"><span>${esc(label)}</span><b>${p}%</b></div><div class="progress"><div style="width:${p}%"></div></div></div>`;
+    // Several teams on screen: a bar per team. One team: a bar per objective.
+    const bars = teams
+      ? teams.map((t) => [t, objs.filter((o) => o.team === t).flatMap((o) => o.krs)]).filter(([, k]) => k.length).map(([t, k]) => bar(t, avgPct(k))).join('')
+      : objs.map((o) => bar(o.title, avgPct(o.krs))).join('');
+    return `<div class="card okr-tracker">
+        <div class="okr-overall">
+          <div class="eyebrow">Overall completion</div>
+          <div class="okr-pct">${overall}<span>%</span></div>
+          <div class="progress okr-bar"><div style="width:${overall}%"></div></div>
+          <div class="muted small">${objs.length} objective${objs.length === 1 ? '' : 's'} · ${krs.length} key result${krs.length === 1 ? '' : 's'}</div>
+          <div class="row okr-statuses">${counts}${unset ? `<span class="chip">${unset} not set</span>` : ''}</div>
+        </div>
+        <div class="okr-levels">${bars}</div>
+      </div>`;
   }
 
   // ---- 1:1 notes
@@ -917,22 +993,33 @@ ${L}: I will get you a decision by the end of next week.`;
       save(); toast('Discussion marked as held'); render();
     } else if (a === 'reopen-discussion' && canLogDiscussion(el.dataset.c, el.dataset.e)) {
       outcome(el.dataset.c, el.dataset.e).discussed = false; save(); render();
-    } else if (a === 'goal-filter') {
-      ui.goalFilter = el.dataset.f; render();
-    } else if (a === 'toggle-goal-form') {
-      ui.showGoalForm = !ui.showGoalForm; render();
-    } else if (a === 'add-goal') {
-      const val = (id) => $('#' + id).value;
-      if (!val('g-title').trim()) { toast('Give the goal a name'); return; }
-      state.goals.push({
-        id: 'g' + Date.now(), title: val('g-title').trim(), level: val('g-level'), ownerId: val('g-owner'),
-        start: Number(val('g-start')) || 0, current: Number(val('g-current')) || 0, target: Number(val('g-target')) || 0,
-        unit: val('g-unit').trim(), due: val('g-due'),
-      });
-      ui.showGoalForm = false; save(); toast('Goal added'); render();
-    } else if (a === 'delete-goal') {
-      if (!confirm('Delete this goal?')) return;
-      state.goals = state.goals.filter((g) => g.id !== el.dataset.id); save(); render();
+    } else if (a === 'okr-team') {
+      ui.okrTeam = el.dataset.team; ui.okrForm = null; render();
+    } else if (a === 'okr-form') {
+      ui.okrForm = el.dataset.form || null; render();
+    } else if (a === 'add-objective') {
+      const v = me();
+      if (!leadsTeam(v)) return;
+      const title = $('#o-title').value.trim();
+      if (!title) { toast('Give the objective a name'); return; }
+      state.objectives.push({ id: 'o' + Date.now(), team: v.team, title, ownerId: $('#o-owner').value, committed: $('#o-committed').value === '1', krs: [] });
+      ui.okrForm = null; save(); toast('Objective added'); render();
+    } else if (a === 'add-kr') {
+      const o = findObjective(el.dataset.o);
+      if (!o || !canManageObjective(o)) return;
+      const title = $('#k-title').value.trim();
+      if (!title) { toast('Give the key result a name'); return; }
+      o.krs.push({ id: 'kr' + Date.now(), title, ownerId: $('#k-owner').value, progress: 0, confidence: '' });
+      ui.okrForm = null; save(); toast('Key result added'); render();
+    } else if (a === 'delete-kr') {
+      const o = findObjective(el.dataset.o);
+      const k = o && o.krs.find((x) => x.id === el.dataset.k);
+      if (!k || !canDeleteKr(o, k) || !confirm('Delete this key result?')) return;
+      o.krs = o.krs.filter((k) => k.id !== el.dataset.k); save(); render();
+    } else if (a === 'delete-objective') {
+      const o = findObjective(el.dataset.o);
+      if (!o || !canManageObjective(o) || !confirm('Delete this objective and its key results?')) return;
+      state.objectives = state.objectives.filter((x) => x !== o); save(); render();
     } else if (a === 'summarise') {
       const m = meetingFor(el.dataset.meeting);
       if (!m.transcript.trim()) { toast('Paste a transcript first'); return; }
@@ -994,10 +1081,14 @@ ${L}: I will get you a decision by the end of next week.`;
       if (!canLogDiscussion(el.dataset.c, el.dataset.e)) return;
       outcome(el.dataset.c, el.dataset.e)[el.dataset.field] = el.value; save(); return;
     }
-    if (b === 'goal-current') {
+    if (b === 'kr-progress' || b === 'kr-confidence') {
       if (ev.type !== 'change') return;
-      const g = state.goals.find((x) => x.id === el.dataset.id);
-      if (g) { g.current = Number(el.value) || 0; save(); render(); }
+      const o = findObjective(el.dataset.o);
+      const k = o && o.krs.find((x) => x.id === el.dataset.k);
+      if (!k || !canUpdateKr(o, k)) return;
+      if (b === 'kr-progress') k.progress = Math.max(0, Math.min(100, Math.round(Number(el.value) || 0)));
+      else k.confidence = el.value;
+      save(); render();
       return;
     }
     const r = state.reviews.find((x) => x.id === el.dataset.review);
@@ -1018,7 +1109,7 @@ ${L}: I will get you a decision by the end of next week.`;
       location.reload();
       return;
     }
-    if (el.dataset.bind === 'goal-current') onInput(ev);
+    if (el.dataset.bind === 'kr-progress' || el.dataset.bind === 'kr-confidence') onInput(ev);
     if (el.dataset.bind === 'meeting' && el.tagName === 'SELECT') onInput(ev);
   });
   window.addEventListener('hashchange', render);
@@ -1050,7 +1141,7 @@ ${L}: I will get you a decision by the end of next week.`;
       return;
     }
     try { localStorage.setItem(gate.key, gate.hash); } catch (e) {}
-    state.viewAs = $('#signin-person').value; ui.goalFilter = null; ui.meetingDraft = null; save();
+    state.viewAs = $('#signin-person').value; ui.okrForm = null; ui.okrTeam = null; ui.meetingDraft = null; save();
     document.documentElement.classList.remove('signed-out');
     location.hash = '#/';
     render();

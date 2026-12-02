@@ -4,8 +4,9 @@
 // Mirrors the shape of the real Neutreeno org chart (November 2026), with made-up names.
 // team: groups people in the "Viewing as" list. opsAccess: can see every submitted review (runs the cycle).
 // role: which scorecard they use (null = no scorecard for that role yet).
+// updatesOwnOkrs: may update their own key results (normally only their lead can). The CEO always can.
 window.DEMO_PEOPLE = [
-  { id: 'daniel', name: 'Daniel Reyes',    title: 'CEO & Founder',                       team: 'Leadership',      role: null,       seniority: null,     leadId: null },
+  { id: 'daniel', name: 'Daniel Reyes',    title: 'CEO & Founder',                       team: 'Research',        role: null,       seniority: null,     leadId: null },
   // Operations
   { id: 'maya',   name: 'Maya Okafor',     title: 'Ops & Finance Lead',                  team: 'Operations',      role: 'ops',      seniority: 'Lead',   leadId: 'daniel', opsAccess: true },
   { id: 'sam',    name: 'Sam Whitfield',   title: 'Ops Specialist / Founding Generalist', team: 'Operations',     role: 'ops',      seniority: 'Junior',    leadId: 'maya',   opsAccess: true },
@@ -13,8 +14,9 @@ window.DEMO_PEOPLE = [
   { id: 'leo',    name: 'Leo Marchetti',   title: 'Head of Software',                    team: 'Software',        role: 'software', seniority: 'Lead',   leadId: 'daniel' },
   { id: 'theo',   name: 'Theo Becker',     title: 'Senior Software Engineer',            team: 'Software',        role: 'software', seniority: 'Senior', leadId: 'leo' },
   { id: 'nina',   name: 'Nina Rossi',      title: 'Senior Software Engineer',            team: 'Software',        role: 'software', seniority: 'Senior', leadId: 'leo' },
-  // Engineering
-  { id: 'alan',   name: 'Prof Alan Hughes', title: 'Head of Engineering (part-time)',    team: 'Engineering',     role: null,       seniority: 'Lead',   leadId: 'daniel' },
+  // Research
+  { id: 'alan',   name: 'Prof Alan Hughes', title: 'Head of Climate Science (part-time)', team: 'Research',        role: null,       seniority: 'Lead',   leadId: 'daniel', updatesOwnOkrs: true },
+  // Engineering (Hannah still reports to Alan)
   { id: 'hannah', name: 'Hannah Kim',      title: 'Climate Systems Engineering Lead',    team: 'Engineering',     role: 'carbon',   seniority: 'Lead',   leadId: 'alan' },
   { id: 'oliver', name: 'Oliver Grant',    title: 'Decarbonisation Model Engineer',      team: 'Engineering',     role: 'carbon',   seniority: 'Senior', leadId: 'hannah' },
   { id: 'zara',   name: 'Zara Ahmed',      title: 'Carbon Data Engineer',                team: 'Engineering',     role: 'carbon',   seniority: 'Junior', leadId: 'hannah' },
@@ -211,18 +213,72 @@ window.buildDemoState = function (FW) {
     strengths: ['Technical leadership', 'Hiring bar', ''], improvements: ['Cross-team communication', '', ''],
   });
 
-  // ---- Goals ----
-  const goals = [
-    { id: 'g1', title: 'Annual recurring revenue', level: 'Company', ownerId: 'daniel', start: 1.2, current: 1.9, target: 3, unit: '£m', due: '2027-12-31' },
-    { id: 'g2', title: 'Customers measured on the platform', level: 'Company', ownerId: 'daniel', start: 12, current: 31, target: 50, unit: '', due: '2027-12-31' },
-    { id: 'g3', title: 'Team eNPS', level: 'Company', ownerId: 'maya', start: 20, current: 38, target: 50, unit: '', due: '2027-06-30' },
-    { id: 'g4', title: 'Monthly close done within 5 working days', level: 'Team', ownerId: 'maya', start: 12, current: 7, target: 5, unit: 'days', due: '2027-03-31' },
-    { id: 'g5', title: 'Platform uptime', level: 'Team', ownerId: 'leo', start: 98, current: 99.6, target: 99.5, unit: '%', due: '2027-06-30' },
-    { id: 'g6', title: 'Product footprints delivered', level: 'Team', ownerId: 'hannah', start: 0, current: 140, target: 400, unit: '', due: '2027-06-30' },
-    { id: 'g7', title: 'Supplier costs reduced', level: 'Personal', ownerId: 'sam', start: 0, current: 6, target: 10, unit: '%', due: '2027-02-28' },
-    { id: 'g8', title: 'Process docs written', level: 'Personal', ownerId: 'sam', start: 0, current: 4, target: 12, unit: '', due: '2027-04-30' },
-    { id: 'g9', title: 'Carbon report export shipped', level: 'Personal', ownerId: 'theo', start: 0, current: 100, target: 100, unit: '%', due: '2027-01-31' },
-    { id: 'g10', title: 'Footprints completed', level: 'Personal', ownerId: 'zara', start: 0, current: 22, target: 60, unit: '', due: '2027-06-30' },
+  // ---- OKRs (Q4 2026) ----
+  // Objectives belong to one team; each has its own key results. Progress and confidence are updated by hand, like in ClickUp.
+  // committed: true = Committed, false = Aspirational. confidence: 'on' | 'risk' | 'off' | '' (not set).
+  let krN = 0;
+  const kr = (title, ownerId, progress, confidence) => ({ id: 'kr' + (++krN), title, ownerId, progress, confidence });
+  // Bump OKR_DEMO_VERSION in app.js when these change, so browsers with older saved data pick them up.
+  const objectives = [
+    { id: 'o3', team: 'Operations', title: 'Grow the team that will turn climate anxiety into climate ambition', ownerId: 'maya', committed: true, krs: [
+      kr('4 of 6 open roles signed by end of quarter', 'sam', 50, 'risk'),
+    ] },
+    { id: 'o4', team: 'Operations', title: 'Build a culture of happy, high-performing people', ownerId: 'maya', committed: true, krs: [
+      kr('eNPS up from +6 to +20', 'maya', 40, 'on'),
+      kr('February review cycle finished on time', 'maya', 30, 'on'),
+    ] },
+    { id: 'o5', team: 'Operations', title: 'Run a tight finance function', ownerId: 'maya', committed: true, krs: [
+      kr('Monthly close within 5 working days', 'maya', 70, 'on'),
+      kr('Supplier costs down 10%', 'sam', 60, 'on'),
+      kr('12 core processes documented', 'sam', 33, 'risk'),
+    ] },
+    { id: 'o6', team: 'Software', title: 'A reliable platform at scale', ownerId: 'leo', committed: true, krs: [
+      kr('99.5% uptime every month', 'leo', 100, 'on'),
+      kr('Cloud cost under £8k per month', 'nina', 85, 'on'),
+      kr('Automatic cost alerts and monitoring live', 'nina', 95, 'on'),
+    ] },
+    { id: 'o7', team: 'Software', title: 'Robust reporting', ownerId: 'leo', committed: true, krs: [
+      kr('Carbon report export to CSV shipped', 'theo', 100, 'on'),
+      kr('Results can be sliced by supplier and category', 'theo', 50, 'risk'),
+    ] },
+    { id: 'o8', team: 'Engineering', title: 'Make decarbonisation truly scalable', ownerId: 'hannah', committed: true, krs: [
+      kr('Prototype custom lever interface released', 'oliver', 55, 'risk'),
+      kr('Prototype decarbonisation agent built', 'priya', 30, 'risk'),
+    ] },
+    { id: 'o9', team: 'Engineering', title: 'Create the smartest ingestion system', ownerId: 'hannah', committed: true, krs: [
+      kr('Production-ready data cleaning', 'zara', 69, 'risk'),
+      kr('Inference engine deployed', 'priya', 95, 'on'),
+    ] },
+    { id: 'o10', team: 'Engineering', title: 'Deliver product footprints at scale', ownerId: 'hannah', committed: true, krs: [
+      kr('400 product footprints delivered', 'hannah', 35, 'on'),
+      kr('Footprint method reviewed by a second analyst', 'aisha', 50, 'risk'),
+    ] },
+    { id: 'o16', team: 'Research', title: "Be seen as the world's thought leaders", ownerId: 'daniel', committed: true, krs: [
+      kr('Two professional-grade white papers published', 'daniel', 64, 'on'),
+      kr('Scientific paper on uncertainty submitted', 'alan', 50, 'risk'),
+      kr('Technical advisory strategy defined', 'alan', 40, 'on'),
+    ] },
+    { id: 'o11', team: 'Product', title: 'Simplify and consolidate the product experience', ownerId: 'elena', committed: true, krs: [
+      kr('Consolidated settings area delivered', 'elena', 100, 'on'),
+      kr('App launched on the new design system', 'elena', 100, 'on'),
+      kr('Enhanced product details delivered', 'elena', 80, 'on'),
+    ] },
+    { id: 'o12', team: 'Product', title: 'Build trust in Neutreeno measurements', ownerId: 'elena', committed: true, krs: [
+      kr('Next slice of measurement details delivered', 'elena', 75, 'on'),
+    ] },
+    { id: 'o13', team: 'Revenue', title: 'Close £700k of new ARR', ownerId: 'marcus', committed: true, krs: [
+      kr('£435k of pilots converted to ARR', 'marcus', 0, 'off'),
+      kr('£200k of new-logo ARR', 'jade', 20, 'risk'),
+      kr('Two Q1 deals brought forward and closed', 'felipe', 0, 'off'),
+    ] },
+    { id: 'o14', team: 'Revenue', title: 'Build £570k of meaningful pipeline', ownerId: 'marcus', committed: true, krs: [
+      kr('£400k at evaluation stage or later', 'felipe', 44, 'on'),
+      kr('£3m of BDR-sourced pipeline', 'ryan', 37, 'risk'),
+    ] },
+    { id: 'o15', team: 'Revenue', title: 'Grow the pipeline Customer Success can influence', ownerId: 'fatima', committed: false, krs: [
+      kr('3 qualified leads from customer references', 'fatima', 50, 'on'),
+      kr('Customer Success dashboard live', 'kit', 30, 'on'),
+    ] },
   ];
 
   // ---- 1:1 meetings ----
@@ -248,6 +304,6 @@ window.buildDemoState = function (FW) {
   return {
     version: 4,
     viewAs: 'maya',
-    people, openRoles: window.DEMO_OPEN_ROLES.map((r) => ({ ...r })), cycles: window.DEMO_CYCLES.map((c) => ({ ...c })), reviews, outcomes, goals, oneOnOnes,
+    people, openRoles: window.DEMO_OPEN_ROLES.map((r) => ({ ...r })), cycles: window.DEMO_CYCLES.map((c) => ({ ...c })), reviews, outcomes, objectives, oneOnOnes,
   };
 };

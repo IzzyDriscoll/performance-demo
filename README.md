@@ -30,7 +30,7 @@ Changes are saved in your browser only. **Reset demo data** (top banner) puts ev
 | `data/framework-original.js` | The original scorecard wording and talent bar, taken from *Neutreeno Performance Review Scorecard.xlsx* and *Talent Bar v8*. Kept unchanged |
 | `data/framework-simple.js` | The simplified scorecard: plain-English wording and fewer lines (same levels and talent bar) |
 | `data/framework.js` | Chooses which scorecard the app uses (simplified by default) |
-| `data/demo-data.js` | The made-up people, reviews, goals and 1:1s |
+| `data/demo-data.js` | The made-up people, reviews, OKRs and 1:1s |
 
 ## Scorecard versions
 There are two versions of the scorecard: **Simplified** (the default) and **Original**.

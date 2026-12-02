@@ -16,7 +16,8 @@
       const s = JSON.parse(localStorage.getItem(STORE));
       if (s && s.version === 4) return s;
     } catch (e) { /* fall through to demo data */ }
-    const fresh = window.buildDemoState(FW);
+    // Built from the original scorecard (which contains every line) so demo reviews are complete in either version.
+    const fresh = window.buildDemoState(window.FRAMEWORKS.original);
     localStorage.setItem(STORE, JSON.stringify(fresh));
     return fresh;
   }
@@ -808,6 +809,14 @@ ${L}: I will get you a decision by the end of next week.`;
     const secs = FW.companySections.concat(role.sections);
     return `
       <div class="page-head"><h1>Scorecard & talent bar</h1><div class="muted">The Neutreeno performance framework every review uses.</div></div>
+      <div class="card">
+        <div class="spread"><div><h2 style="margin:0">Scorecard version</h2>
+          <div class="muted small">${window.SCORECARD.version === 'simple' ? 'Using the simplified scorecard: shorter, plain-English wording and fewer lines.' : 'Using the original scorecard, exactly as in the spreadsheet.'} This changes the whole app, in this browser only.</div></div>
+          <label class="row">Version <select data-action="fw-version">
+            <option value="simple" ${window.SCORECARD.version === 'simple' ? 'selected' : ''}>Simplified</option>
+            <option value="original" ${window.SCORECARD.version === 'original' ? 'selected' : ''}>Original</option>
+          </select></label></div>
+      </div>
       <div class="grid2">
         <div class="card">
           <h2>Talent bar</h2>
@@ -1005,6 +1014,11 @@ ${L}: I will get you a decision by the end of next week.`;
   document.addEventListener('change', (ev) => {
     const el = ev.target;
     if (el.dataset.action === 'fw-role') { ui.fwRole = el.value; render(); return; }
+    if (el.dataset.action === 'fw-version') {
+      try { localStorage.setItem(window.SCORECARD.key, el.value); } catch (e) { /* storage blocked */ }
+      location.reload();
+      return;
+    }
     if (el.dataset.bind === 'goal-current') onInput(ev);
     if (el.dataset.bind === 'meeting' && el.tagName === 'SELECT') onInput(ev);
   });

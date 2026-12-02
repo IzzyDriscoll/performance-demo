@@ -27,8 +27,17 @@ Changes are saved in your browser only. **Reset demo data** (top banner) puts ev
 | `theme.js` | The light / dark mode switch |
 | `gate.js` | The sign-in screen's shared password (stored scrambled, never in plain text) |
 | `assets/` | Neutreeno logos (white wordmark in the menu, dot mark as the browser-tab icon) |
-| `data/framework.js` | Scorecard wording and talent bar, taken from *Neutreeno Performance Review Scorecard.xlsx* and *Talent Bar v8* |
+| `data/framework-original.js` | The original scorecard wording and talent bar, taken from *Neutreeno Performance Review Scorecard.xlsx* and *Talent Bar v8*. Kept unchanged |
+| `data/framework-simple.js` | The simplified scorecard: plain-English wording and fewer lines (same levels and talent bar) |
+| `data/framework.js` | Chooses which scorecard the app uses (simplified by default) |
 | `data/demo-data.js` | The made-up people, reviews, goals and 1:1s |
+
+## Scorecard versions
+There are two versions of the scorecard: **Simplified** (the default) and **Original**.
+- **To compare them:** on the *Scorecard & talent bar* page, use the **Version** menu. This only changes your own browser.
+- **To go back to the original for everyone:** in `data/framework.js`, change `DEFAULT_VERSION` from `'simple'` to `'original'`.
+
+Every simplified line reuses one original line's ID, so ratings carry across when you switch versions.
 
 ## Review cycle
 - Self-review and team lead review are both due on **7 Feb** (and 7 Aug).

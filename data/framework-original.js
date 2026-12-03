@@ -1597,6 +1597,311 @@ window.FRAMEWORKS.original = {
      ]
     }
    ]
+  },
+  "ae": {
+   "name": "Account Executive",
+   "sections": [
+    {
+     "id": "domain-fluency-solution-selling",
+     "area": "Skills",
+     "name": "Domain Fluency & Solution Selling",
+     "traits": [
+      {
+       "id": "sustainability-technical-fluency",
+       "name": "Sustainability & technical fluency",
+       "levels": [
+        "can't hold a credible conversation on accounting, decarb, efficiency or the regulatory landscape with senior stakeholders",
+        "holds a basic conversation on carbon accounting, decarb, efficiency and regulation, but can't unlock real strategic corporate problems",
+        "credible on all key topics; pinpoints real painpoints underneath problems with customer strategy",
+        "fluency is deep enough that senior stakeholders treat them as a peer on the subject",
+        "fluency is a real reason enterprise buyers trust Neutreeno to complete their strategic imperatives"
+       ]
+      },
+      {
+       "id": "product-fluency-demoing",
+       "name": "Product fluency & demoing",
+       "levels": [
+        "relies on others for demos; can't handle technical questions live",
+        "runs standard demos competently; defers on harder technical questions",
+        "total comfort in the platform; demos it confidently and fluently, tailors the demo to the customer's use case, and handles technical questions live without needing to defer",
+        "demos consistently move deals forward; tailoring is sharp enough that prospects feel like the product was built for them",
+        "demos are referenced internally by prospects as the reason they moved forward"
+       ]
+      },
+      {
+       "id": "authentic-thoughtful-selling",
+       "name": "Authentic, thoughtful selling",
+       "levels": [
+        "comes across as pushy, salesy or scripted; doesn't build genuine trust",
+        "diagnostic in style most of the time; builds good rapport",
+        "diagnostic in style; not pushy; builds genuine trust; reflects Neutreeno's thoughtful culture in every interaction",
+        "trust builds fast because of how they sell; prospects open up in ways they wouldn't with a typical rep",
+        "their selling style is why customers describe Neutreeno's sales process as different from every other vendor they've spoken to"
+       ]
+      },
+      {
+       "id": "discovery-differentiation",
+       "name": "Discovery & differentiation",
+       "levels": [
+        "doesn't uncover the real problem; can't articulate why Neutreeno beats alternatives",
+        "asks good discovery questions; explains differentiation at a surface level",
+        "uncovers the real problem and decision criteria; articulates how the platform solves it better than competitor tools or an in-house build",
+        "discovery consistently surfaces the real decision criteria early; differentiation lands so clearly that competitor comparisons rarely stall a deal",
+        "their discovery and differentiation work becomes the template other AEs are trained on"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hitting-targets-new-logos",
+     "area": "Skills",
+     "name": "Hitting Targets & New Logos",
+     "traits": [
+      {
+       "id": "target-attainment",
+       "name": "Target attainment",
+       "levels": [
+        "consistently misses quota; no clear pattern of improvement",
+        "hits quota some quarters; inconsistent",
+        "consistently hits and beats quota; the single most important measure of the role",
+        "beats quota reliably; a top performer the forecast can be built around",
+        "their attainment sets the bar the rest of the team is measured against"
+       ]
+      },
+      {
+       "id": "landing-new-logos",
+       "name": "Landing new logos",
+       "levels": [
+        "relies on inherited or warm pipeline; doesn't hunt for net-new accounts",
+        "lands occasional net-new logos, mostly from inbound or referral",
+        "hunts and wins net-new enterprise accounts; new flags on the board, not just working warm pipeline",
+        "builds their own pipeline of net-new logos in accounts nobody thought were reachable",
+        "their logo-hunting instinct and client deck is instrumental in helping Neutreeno grow at an exponential pace"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "deal-execution-discipline-strategy",
+     "area": "Skills",
+     "name": "Deal Execution, Discipline & Strategy",
+     "traits": [
+      {
+       "id": "deal-value-velocity",
+       "name": "Deal value & velocity",
+       "levels": [
+        "deals are small and slow; little sense of how to increase value or shorten cycles; little ability to secure ARR deals",
+        "negotiates reasonably; pulls in senioir stakeholders to support; maximises deal velocity; cycle times are average",
+        "increases deal sizes, ARR and multi-year value; shortens cycles through disciplined momentum and proactive blocker removal",
+        "their deals are consistently larger and faster than the team average; their approach to negotiation and momentum is a model for others",
+        "their deal execution sets the company standard for value and velocity unlocking new growth trajectories not available before"
+       ]
+      },
+      {
+       "id": "securing-references-case-studies",
+       "name": "Securing references & case studies",
+       "levels": [
+        "doesn't pursue references; no public rights or case studies secured",
+        "secures a reference early on by trading something we want",
+        "wins public rights, logos, case studies, and referenceable relationships that unlock future deals",
+        "their reference customers actively help close new deals and it's seen as a benefit to the customer",
+        "their reference network is a genuine commercial asset that opens doors competitors can't access"
+       ]
+      },
+      {
+       "id": "full-ownership-follow-through",
+       "name": "Full ownership & follow-through",
+       "levels": [
+        "contacts go cold; deals and follow-ups get dropped",
+        "follows up on all deals and contacts with prompting from other team members",
+        "every deal and contact they own is actively tackled and attended to; nothing goes cold or dropped; rigorous CRM and forecasting discipline",
+        "their pipeline hygiene and follow-through are a model for the team; nothing they own is ever neglected",
+        "their discipline is the reason nothing falls through the cracks across their book; the team fully trusts them with the most important deals"
+       ]
+      },
+      {
+       "id": "bdr-leadership",
+       "name": "BDR leadership",
+       "levels": [
+        "engages superficially with BDRs; doesn't help them refine and be successful",
+        "gives BDRs feedback, but struggles to unlock improvements in BDR metrics",
+        "leads and coaches BDRs; sets outreach standards; develops them into stronger sellers; models the thoughtful, authentic approach",
+        "BDRs they lead consistently outperform; the BDRs credit them directly for their development",
+        "BDRs actively want to be on their patch; their coaching produces future AEs"
+       ]
+      },
+      {
+       "id": "gtm-strategy-icp-pricing",
+       "name": "GTM strategy (ICP & pricing)",
+       "levels": [
+        "no input into ICP or pricing decisions",
+        "shares occasional feedback on ICP fit",
+        "shapes the go-to-market strategy: refines the ICP, informs pricing and packaging, and feeds market signal back to sharpen how the team sells",
+        "their GTM input measurably sharpens targeting and pricing decisions across the team; unlocks new pipeline",
+        "their GTM judgement shapes company strategy at the leadership level and creates huge growth tailwinds"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cs": {
+   "name": "Customer Success",
+   "sections": [
+    {
+     "id": "onboarding-value-delivery",
+     "area": "Skills",
+     "name": "Onboarding & Value Delivery",
+     "traits": [
+      {
+       "id": "onboarding-activation",
+       "name": "Onboarding & activation",
+       "levels": [
+        "onboarding is slow or inconsistent; customers don't see value in the first 90 days",
+        "gets customers set up and live, though the first 90 days we only have limited product inventory data",
+        "gets new customers set up, live, and seeing value fast; strong first 90 days",
+        "their first 90-day onboarding sets a standard for quality; incredible is delivered; a few customers may scale this quickly",
+        "their first-90-days onboarding is world-class; customers often scale within the first 90 days from pilot"
+       ]
+      },
+      {
+       "id": "product-fluency-enablement",
+       "name": "Product fluency & enablement",
+       "levels": [
+        "can't train customers or answer technical or sustainability questions confidently",
+        "trains customers on the basics; handles common questions and unlocks sustinability insights",
+        "total comfort in the platform; able to train customers, answer technical questions, and drive adoption of the right features",
+        "their enablement drives adoption rates cross-team and changes a customer's sustainability trajectory",
+        "customers treat them as a genuine platform expert and the key to their sustianabilty roadmap"
+       ]
+      },
+      {
+       "id": "diagnosing-customer-problems",
+       "name": "Diagnosing customer problems",
+       "levels": [
+        "can't identify what a customer is doing wrong in their strategy; stays surface-level",
+        "spots obvious issues in a customer's approach with some digging",
+        "uses a high degree of sustainability fluency to pinpoint what a customer is getting wrong in their decarbonisation strategy, and shows precisely how the Neutreeno platform addresses it; a genuine expert advisor, not a support contact",
+        "their diagnosis consistently surfaces strategic gaps the customer hadn't recognised themselves and provides the solution in the platform with the team",
+        "customers unlock never-seen-before decarbonisation wins because of their course corrections"
+       ]
+      },
+      {
+       "id": "delivering-a-killer-story",
+       "name": "Delivering a killer story",
+       "levels": [
+        "presents raw data with no narrative; the value doesn't land",
+        "builds a basic narrative around results; data and platform outputs support the point",
+        "turns platform results and insights into a compelling, well-told narrative the customer remembers and acts on; makes the value land, not just presents data",
+        "their storytelling creates commercial momentum & fast scale-ups; customers act on what they present",
+        "their storytelling is a reason customers stay, expand, and advocate for Neutreeno"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "retention-renewals-growth",
+     "area": "Skills",
+     "name": "Retention, Renewals & Growth",
+     "traits": [
+      {
+       "id": "retention-churn-prevention",
+       "name": "Retention & churn prevention",
+       "levels": [
+        "risk isn't spotted until it's too late; churn events are a surprise",
+        "catches obvious risk signals; response is reasonable once flagged",
+        "spots risk early, acts before it becomes a churn event, keeps all customers healthy",
+        "their risk detection catches issues well before they become critical; their book has industry-best retention",
+        "Neutreeno doesn't worry about churn or retention because they are fully confident in their delivery"
+       ]
+      },
+      {
+       "id": "renewals",
+       "name": "Renewals",
+       "levels": [
+        "renewals are handled reactively; surprises are common",
+        "manages renewals with reminders; few surprises but process isn't proactive",
+        "owns and secures renewals; no surprises at renewal time; close plans are created for expansion",
+        "renewals under their ownership are consistently smooth and often expanded, not just renewed",
+        "Neutreeno has leading renewal rates despite geopolitical headwinds or industry shifts"
+       ]
+      },
+      {
+       "id": "expansion-upsell",
+       "name": "Expansion & upsell",
+       "levels": [
+        "doesn't identify or pursue growth opportunities in accounts",
+        "identifies obvious expansion opportunities",
+        "identifies and grows accounts; turns successful customers into larger, multi-team, multi-year relationships",
+        "their expansion instinct consistently grows account value beyond what was expected",
+        "expansion revenue from their accounts is a meaningful and repeatable part of company growth"
+       ]
+      },
+      {
+       "id": "references-advocacy",
+       "name": "References & advocacy",
+       "levels": [
+        "doesn't pursue references or advocacy from happy customers",
+        "secures a reference occasionally when a customer is clearly happy",
+        "turns happy customers into case studies, references, and advocates that support new sales",
+        "their reference customers actively help close new deals — the customer becomes part of the sales engine",
+        "their reference network is Neutreeno's biggest commercial asset, and allows for fast sector expansion"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "relationship-ownership-discipline-voc",
+     "area": "Skills",
+     "name": "Relationship Ownership, Discipline & VoC",
+     "traits": [
+      {
+       "id": "full-account-ownership-follow-through",
+       "name": "Full account ownership & follow-through",
+       "levels": [
+        "accounts and contacts go cold; follow-up is reactive at best",
+        "follows up on all accounts",
+        "every account and contact is actively attended to; nothing goes cold or neglected; proactive not reactive",
+        "their ownership discipline is incredible; their plans and account ownership is fully trusted",
+        "Every account plan is brilliant and only needs the founder for light touchpoints with stakeholders"
+       ]
+      },
+      {
+       "id": "authentic-thoughtful-relationships",
+       "name": "Authentic, thoughtful relationships",
+       "levels": [
+        "relationships feel transactional; little genuine trust built",
+        "builds good rapport with customers",
+        "builds genuine trust with customers; reflects Neutreeno's thoughtful culture; consultative not transactional",
+        "customers describe them as a genuine value-driving partner, not a vendor contact",
+        "they become a large reason customers want to work with Neutreeno"
+       ]
+      },
+      {
+       "id": "crm-process-discipline",
+       "name": "CRM & process discipline",
+       "levels": [
+        "CRM data is messy; health scoring and forecasting are unreliable",
+        "logs activity and health data well",
+        "clean data, accurate health scoring, reliable forecasting of renewals and risk",
+        "their forecasting accuracy is trusted and an inspiration to the whole commercial team",
+        "their data-driven approach becomes a cornerstone of the leadership investment team's strategy"
+       ]
+      },
+      {
+       "id": "voice-of-the-customer",
+       "name": "Voice of the customer",
+       "levels": [
+        "doesn't feed customer insight back to product or leadership",
+        "shares customer feedback when it comes up",
+        "feeds structured customer insight back to product and leadership; influences the roadmap with real data & usage signals",
+        "their customer feedback is inisightful, discarding distractions and seeing unique product trends that make Neutreeno stand out",
+        "their product feedback changes the trajectory of product delivery, expansion and growth at Neutreeno"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 };

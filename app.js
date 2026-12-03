@@ -7,7 +7,7 @@
   const LEVELS = FW.levels;
   const STORE = 'neutreeno-performance-demo-v1';
   const OKR_DEMO_VERSION = 3; // bump when the demo OKRs in data/demo-data.js change
-  const SCORECARD_DEMO_VERSION = 3; // bump when people's scorecards (role) in data/demo-data.js change
+  const SCORECARD_DEMO_VERSION = 4; // bump when people's scorecards (role) in data/demo-data.js change
   const ui = { onlyDiffs: false, okrForm: null, okrTeam: null, meetingDraft: null, fwRole: 'ops' };
   let state = loadState();
   let lastHash = null;
@@ -443,7 +443,7 @@
     return `
       <div class="page-head"><h1>Hi ${esc(firstName(p))}</h1><div class="muted">${esc(p.title)}${tl ? ' · Team lead: ' + esc(tl.name) : ''}</div></div>
       <div class="card"><h2>No scorecard for your role yet</h2>
-        <p style="margin:0">Scorecards exist for Operations, Software, Carbon, Product, Climate Science and leadership roles so far. Yours will appear here once it's added. In the meantime you can use OKRs and 1:1 notes.</p></div>`;
+        <p style="margin:0">Scorecards exist for Operations, Software, Carbon, Product, Climate Science, Account Executive, Customer Success and leadership roles so far. Yours will appear here once it's added. In the meantime you can use OKRs and 1:1 notes.</p></div>`;
   }
   function countDiffs(p, self, lead) {
     let diff = 0, big = 0, total = 0;

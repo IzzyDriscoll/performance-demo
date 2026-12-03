@@ -55,9 +55,11 @@ Everyone shares the Culture and Deliverables lines; the Skills lines depend on t
 | Head of Product | Q2 2026 review file, *Management* | Elena |
 | Head of Climate Science | Q2 2026 review file, *Management* | Alan |
 | CEO & Founder | Q2 2026 review file, *Management* | Daniel (reviewed by Maya) |
+| Account Executive | Q2 2026 review file, *Commercial* | Jade, Felipe |
+| Customer Success | Q2 2026 review file, *Commercial* | Fatima |
 
 Only the wording of each level was copied from the review files, never anyone's ratings or feedback. Wording written about one person ("his…") was made neutral ("their…").
-There's no scorecard yet for Revenue roles (Account Executive, BDR, Customer Success, RevOps).
+There's no scorecard yet for the Revenue Lead, BDRs or RevOps.
 
 ## Review cycle
 - Self-review and team lead review are both due on **7 Feb** (and 7 Aug).

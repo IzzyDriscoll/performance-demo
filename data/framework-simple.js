@@ -1136,6 +1136,278 @@ window.FRAMEWORKS.simple = {
      ]
     }
    ]
+  },
+  "ae": {
+   "name": "Account Executive",
+   "sections": [
+    {
+     "id": "domain-fluency-solution-selling",
+     "area": "Skills",
+     "name": "Domain Fluency & Solution Selling",
+     "traits": [
+      {
+       "id": "sustainability-technical-fluency",
+       "name": "Sustainability and product knowledge",
+       "levels": [
+        "Can't talk credibly about carbon, decarbonisation or regulation; relies on others for demos",
+        "Holds a basic conversation on the topics; runs standard demos",
+        "Credible on every key topic; demos confidently, tailored to the customer, and handles technical questions live",
+        "Senior buyers treat them as a peer; demos regularly move deals forward",
+        "Their knowledge is a reason big buyers trust Neutreeno"
+       ]
+      },
+      {
+       "id": "authentic-thoughtful-selling",
+       "name": "Thoughtful selling",
+       "levels": [
+        "Comes across as pushy or scripted",
+        "Asks good questions and builds rapport",
+        "Never pushy; builds real trust, as Neutreeno's culture expects",
+        "Prospects open up to them more than to a typical rep",
+        "Customers say our sales process is unlike any other vendor's"
+       ]
+      },
+      {
+       "id": "discovery-differentiation",
+       "name": "Discovery and differentiation",
+       "levels": [
+        "Misses the real problem; can't say why Neutreeno is better",
+        "Asks good discovery questions; explains our edge at a surface level",
+        "Finds the real problem and how buyers will decide; shows why we beat rivals or an in-house build",
+        "Surfaces decision criteria early; competitor comparisons rarely stall deals",
+        "Their approach becomes how other AEs are trained"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hitting-targets-new-logos",
+     "area": "Skills",
+     "name": "Hitting Targets & New Logos",
+     "traits": [
+      {
+       "id": "target-attainment",
+       "name": "Hitting quota",
+       "levels": [
+        "Regularly misses quota",
+        "Hits quota some quarters",
+        "Consistently hits and beats quota",
+        "A top performer the forecast can rely on",
+        "Sets the bar for the rest of the team"
+       ]
+      },
+      {
+       "id": "landing-new-logos",
+       "name": "Winning new customers",
+       "levels": [
+        "Relies on warm or inherited pipeline",
+        "Wins occasional new customers, mostly from inbound or referrals",
+        "Hunts and wins new enterprise customers",
+        "Builds their own pipeline in accounts others thought out of reach",
+        "Their new wins drive Neutreeno's fast growth"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "deal-execution-discipline-strategy",
+     "area": "Skills",
+     "name": "Deal Execution, Discipline & Strategy",
+     "traits": [
+      {
+       "id": "deal-value-velocity",
+       "name": "Deal size and speed",
+       "levels": [
+        "Small, slow deals",
+        "Negotiates reasonably; average deal speed",
+        "Grows deal size and length of contract; closes faster by removing blockers early",
+        "Deals are bigger and faster than the team average",
+        "Sets the company standard for deal value and speed"
+       ]
+      },
+      {
+       "id": "full-ownership-follow-through",
+       "name": "Ownership and follow-through",
+       "levels": [
+        "Deals and contacts go cold",
+        "Follows up when reminded",
+        "Nothing they own goes cold; keeps the CRM and forecast accurate",
+        "A model of pipeline discipline for the team",
+        "Trusted with the most important deals"
+       ]
+      },
+      {
+       "id": "securing-references-case-studies",
+       "name": "References",
+       "levels": [
+        "Doesn't ask customers for references",
+        "Secures an early reference in exchange for something",
+        "Wins logos, case studies and references that help future deals",
+        "Their references actively help close new deals",
+        "Their references open doors competitors can't"
+       ]
+      },
+      {
+       "id": "bdr-leadership",
+       "name": "Leading BDRs",
+       "levels": [
+        "Little real support for BDRs",
+        "Gives BDRs feedback, with limited results",
+        "Coaches BDRs, sets outreach standards and develops them",
+        "Their BDRs outperform and credit them for it",
+        "BDRs want to work with them; their coaching produces future AEs"
+       ]
+      },
+      {
+       "id": "gtm-strategy-icp-pricing",
+       "name": "Go-to-market input",
+       "levels": [
+        "No input on target customers or pricing",
+        "Occasional feedback on target customers",
+        "Shapes target customers, pricing and packaging from what they hear in the market",
+        "Their input sharpens targeting and pricing and opens new pipeline",
+        "Shapes company strategy and creates major growth"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cs": {
+   "name": "Customer Success",
+   "sections": [
+    {
+     "id": "onboarding-value-delivery",
+     "area": "Skills",
+     "name": "Onboarding & Value Delivery",
+     "traits": [
+      {
+       "id": "onboarding-activation",
+       "name": "Onboarding",
+       "levels": [
+        "Slow or patchy onboarding; customers see little value in the first 90 days",
+        "Gets customers set up and live",
+        "Customers are live and seeing value fast; a strong first 90 days",
+        "Sets the standard for onboarding; some customers grow quickly",
+        "World-class onboarding; customers often grow from pilot within 90 days"
+       ]
+      },
+      {
+       "id": "product-fluency-enablement",
+       "name": "Product and sustainability expertise",
+       "levels": [
+        "Can't train customers or answer technical or sustainability questions",
+        "Trains customers on the basics; spots obvious issues in their approach",
+        "Trains customers and drives use of the right features; pinpoints what they're getting wrong and how the platform fixes it",
+        "Surfaces gaps customers hadn't seen; changes their sustainability path",
+        "Customers see them as the key to their sustainability plans"
+       ]
+      },
+      {
+       "id": "delivering-a-killer-story",
+       "name": "Telling the story",
+       "levels": [
+        "Shares raw data with no story",
+        "Builds a basic story around the results",
+        "Turns results into a story customers remember and act on",
+        "Their stories lead customers to grow quickly",
+        "Their stories are a reason customers stay, grow and recommend us"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "retention-renewals-growth",
+     "area": "Skills",
+     "name": "Retention, Renewals & Growth",
+     "traits": [
+      {
+       "id": "retention-churn-prevention",
+       "name": "Retention and renewals",
+       "levels": [
+        "Risks are spotted too late; renewals bring surprises",
+        "Catches obvious risks; manages renewals with reminders",
+        "Spots risk early and secures renewals with no surprises",
+        "Industry-best retention; renewals are smooth and often expanded",
+        "Leading retention and renewal rates, even in tough markets"
+       ]
+      },
+      {
+       "id": "expansion-upsell",
+       "name": "Growing accounts",
+       "levels": [
+        "Doesn't look for growth in accounts",
+        "Spots obvious chances to grow an account",
+        "Grows accounts into larger, multi-team, multi-year relationships",
+        "Grows accounts beyond expectations",
+        "Their growth revenue is a reliable part of company growth"
+       ]
+      },
+      {
+       "id": "references-advocacy",
+       "name": "References and advocacy",
+       "levels": [
+        "Doesn't ask happy customers for references",
+        "Gets an occasional reference",
+        "Turns happy customers into case studies, references and advocates",
+        "Their customers actively help close new deals",
+        "Their references are our biggest commercial asset"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "relationship-ownership-discipline-voc",
+     "area": "Skills",
+     "name": "Relationship Ownership, Discipline & VoC",
+     "traits": [
+      {
+       "id": "full-account-ownership-follow-through",
+       "name": "Account ownership",
+       "levels": [
+        "Accounts go cold; follow-up is reactive",
+        "Follows up on all accounts",
+        "Every account is actively looked after; proactive, not reactive",
+        "Their account plans are fully trusted",
+        "Accounts need the founder only for light touchpoints"
+       ]
+      },
+      {
+       "id": "authentic-thoughtful-relationships",
+       "name": "Customer relationships",
+       "levels": [
+        "Relationships feel transactional",
+        "Builds good rapport",
+        "Builds real trust; a consultant, not a vendor",
+        "Customers see them as a true partner",
+        "A big reason customers want to work with Neutreeno"
+       ]
+      },
+      {
+       "id": "crm-process-discipline",
+       "name": "Data and forecasting",
+       "levels": [
+        "Messy CRM; unreliable health scores and forecasts",
+        "Logs activity and health data well",
+        "Clean data, accurate health scores, reliable renewal forecasts",
+        "Their forecasts are trusted across the commercial team",
+        "Their data shapes leadership strategy"
+       ]
+      },
+      {
+       "id": "voice-of-the-customer",
+       "name": "Voice of the customer",
+       "levels": [
+        "Doesn't share customer insight with product or leadership",
+        "Shares feedback when it comes up",
+        "Feeds structured customer insight to product and leadership; influences the roadmap",
+        "Spots product trends that set Neutreeno apart",
+        "Their feedback changes the direction of the product"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 };

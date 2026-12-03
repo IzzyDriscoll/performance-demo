@@ -28,9 +28,9 @@ window.DEMO_PEOPLE = [
   { id: 'elena',  name: 'Elena Novak',     title: 'Head of Product (part-time)',         team: 'Product',         role: 'product',  seniority: 'Lead',   leadId: 'daniel' },
   // Revenue
   { id: 'marcus', name: 'Marcus Hale',     title: 'Revenue Lead (part-time)',            team: 'Revenue',         role: null,       seniority: 'Lead',   leadId: 'daniel' },
-  { id: 'jade',   name: 'Jade Thompson',   title: 'Account Executive',                   team: 'Revenue',         role: null,       seniority: 'Mid',    leadId: 'marcus' },
-  { id: 'felipe', name: 'Felipe Duarte',   title: 'Account Executive',                   team: 'Revenue',         role: null,       seniority: 'Mid',    leadId: 'marcus' },
-  { id: 'fatima', name: 'Fatima Rahman',   title: 'Customer Success Lead',               team: 'Revenue',         role: null,       seniority: 'Senior', leadId: 'marcus' },
+  { id: 'jade',   name: 'Jade Thompson',   title: 'Account Executive',                   team: 'Revenue',         role: 'ae',       seniority: 'Mid',    leadId: 'marcus' },
+  { id: 'felipe', name: 'Felipe Duarte',   title: 'Account Executive',                   team: 'Revenue',         role: 'ae',       seniority: 'Mid',    leadId: 'marcus' },
+  { id: 'fatima', name: 'Fatima Rahman',   title: 'Customer Success Lead',               team: 'Revenue',         role: 'cs',       seniority: 'Senior', leadId: 'marcus' },
   { id: 'ryan',   name: 'Ryan Patel',      title: 'BDR',                                 team: 'Revenue',         role: null,       seniority: 'Junior', leadId: 'jade' },
   { id: 'chloe',  name: 'Chloe Martin',    title: 'BDR',                                 team: 'Revenue',         role: null,       seniority: 'Junior', leadId: 'jade' },
   { id: 'owen',   name: 'Owen Price',      title: 'BDR',                                 team: 'Revenue',         role: null,       seniority: 'Junior', leadId: 'felipe' },

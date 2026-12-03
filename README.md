@@ -49,9 +49,9 @@ Everyone shares the Culture and Deliverables lines; the Skills lines depend on t
 |---|---|---|
 | Operations & Finance | *Neutreeno Performance Review Scorecard.xlsx* (Ops Assessment) | Maya, Sam |
 | Software | *Neutreeno Performance Review Scorecard.xlsx* (Software Assessment) | Leo, Theo, Nina, Priya |
-| Carbon Analyst | *Neutreeno Performance Review Scorecard.xlsx* (Carbon Analyst - Product) | Hannah, Aisha |
+| Carbon Analyst | *Neutreeno Performance Review Scorecard.xlsx* (Carbon Analyst - Product) | Aisha, Kwame |
 | Carbon Data Engineer | Q2 2026 review file, *Engineering/Carbon Models* | Zara |
-| Decarbonisation Model Engineer | Q2 2026 review file, *Engineering/Carbon Models* | Oliver |
+| Climate Systems Engineering Lead | Q2 2026 review file, *Engineering/Carbon Models* | Hannah |
 | Head of Product | Q2 2026 review file, *Management* | Elena |
 | Head of Climate Science | Q2 2026 review file, *Management* | Alan |
 | CEO & Founder | Q2 2026 review file, *Management* | Daniel (reviewed by Maya) |
@@ -59,7 +59,7 @@ Everyone shares the Culture and Deliverables lines; the Skills lines depend on t
 | Customer Success | Q2 2026 review file, *Commercial* | Fatima |
 
 Only the wording of each level was copied from the review files, never anyone's ratings or feedback. Wording written about one person ("his…") was made neutral ("their…").
-There's no scorecard yet for the Revenue Lead, BDRs or RevOps.
+There's no scorecard yet for Decarbonisation Model Engineers, the Founding UX Designer, the Head of Revenue, BDRs or RevOps.
 
 ## Review cycle
 - Self-review and team lead review are both due on **7 Feb** (and 7 Aug).

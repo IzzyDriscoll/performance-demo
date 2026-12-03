@@ -8,8 +8,8 @@ Double-click `index.html`. It opens in your web browser. No internet or installa
 **Sign in:** pick who you are and enter the shared demo password. You stay signed in on that browser until you click **Sign out** (top banner). The password only keeps casual visitors out; it isn't real security, because the site has no server and its files are public on GitHub. The online version is at https://izzydriscoll.github.io/performance-demo/ (opening `index.html` straight from the folder may not be able to check the password in every browser).
 
 You see the app as the person you signed in as (shown at the top right). To see it as someone else, **Sign out** and sign in as them. The made-up team mirrors the shape of the real Neutreeno org chart (November 2026). Good ones to try:
-- **Maya Okafor** (Ops & Finance Lead): her own review, her team, and **All reviews** (Ops access).
-- **Daniel Reyes** (CEO): his direct reports only. He can't see reviews further down the tree.
+- **Maya Okafor** (Ops & Finance Lead): her own review, her team, the CEO's review (she writes it), and **All reviews** (Ops access).
+- **Daniel Reyes** (CEO): his own review (written by Maya) and his direct reports. He can't see reviews further down the tree.
 - **Leo Marchetti** (Head of Software): see Theo's side-by-side and the logged review discussion.
 - **Theo Becker** (team member): his results after the review discussion, with the meeting transcript.
 - **Ryan Patel** (BDR): a role with no scorecard yet.
@@ -27,7 +27,7 @@ Changes are saved in your browser only. **Reset demo data** (top banner) puts ev
 | `theme.js` | The light / dark mode switch |
 | `gate.js` | The sign-in screen's shared password (stored scrambled, never in plain text) |
 | `assets/` | Neutreeno logos (white wordmark in the menu, dot mark as the browser-tab icon) |
-| `data/framework-original.js` | The original scorecard wording and talent bar, taken from *Neutreeno Performance Review Scorecard.xlsx* and *Talent Bar v8*. Kept unchanged |
+| `data/framework-original.js` | The original scorecard wording and talent bar, taken from *Neutreeno Performance Review Scorecard.xlsx*, *Talent Bar v8* and the Q2 2026 review files (see *Role scorecards* below). Kept as written |
 | `data/framework-simple.js` | The simplified scorecard: plain-English wording and fewer lines (same levels and talent bar) |
 | `data/framework.js` | Chooses which scorecard the app uses (simplified by default) |
 | `data/demo-data.js` | The made-up people, reviews, OKRs and 1:1s |
@@ -39,6 +39,23 @@ There are two versions of the scorecard: **Simplified** (the default) and **Orig
 
 Every simplified line reuses one original line's ID, so ratings carry across when you switch versions.
 
+## Role scorecards
+Everyone shares the Culture and Deliverables lines; the Skills lines depend on the role.
+
+| Scorecard | Taken from | Demo person |
+|---|---|---|
+| Operations & Finance | *Neutreeno Performance Review Scorecard.xlsx* (Ops Assessment) | Maya, Sam |
+| Software | *Neutreeno Performance Review Scorecard.xlsx* (Software Assessment) | Leo, Theo, Nina, Priya |
+| Carbon Analyst | *Neutreeno Performance Review Scorecard.xlsx* (Carbon Analyst - Product) | Hannah, Aisha |
+| Carbon Data Engineer | Q2 2026 review file, *Engineering/Carbon Models* | Zara |
+| Decarbonisation Model Engineer | Q2 2026 review file, *Engineering/Carbon Models* | Oliver |
+| Head of Product | Q2 2026 review file, *Management* | Elena |
+| Head of Climate Science | Q2 2026 review file, *Management* | Alan |
+| CEO & Founder | Q2 2026 review file, *Management* | Daniel (reviewed by Maya) |
+
+Only the wording of each level was copied from the review files, never anyone's ratings or feedback. Wording written about one person ("his…") was made neutral ("their…").
+There's no scorecard yet for Revenue roles (Account Executive, BDR, Customer Success, RevOps).
+
 ## Review cycle
 - Self-review and team lead review are both due on **7 Feb** (and 7 Aug).
 - The review discussion is due on **14 Feb** (and 14 Aug). The team lead logs it with notes and the meeting transcript; results then appear for the employee.
@@ -46,6 +63,7 @@ Every simplified line reuses one original line's ID, so ratings carry across whe
 ## Who can see what
 - **Everyone** sees their own self-review, and their team lead's review of them after the review discussion, along with the notes and transcript.
 - **Direct team lead** writes the team lead review, sees the self-review once they've submitted their own, and logs the review discussion.
+- **The CEO** has no team lead, so the **Ops & Finance Lead** does all of that for the CEO's review. They don't become the CEO's team lead for anything else (OKRs, 1:1s, the org chart). The reviewer is set by `reviewerId` in `data/demo-data.js`.
 - **Ops access** (Ops & Finance Lead and Ops Specialist) can read every submitted review, to run the cycle.
 - Nobody else. Not your team lead's team lead, and not colleagues at the same level or in other teams.
 

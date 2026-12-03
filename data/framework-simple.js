@@ -533,6 +533,609 @@ window.FRAMEWORKS.simple = {
      ]
     }
    ]
+  },
+  "ceo": {
+   "name": "CEO & Founder",
+   "sections": [
+    {
+     "id": "vision-strategy-innovation",
+     "area": "Skills",
+     "name": "Vision, Strategy & Innovation",
+     "traits": [
+      {
+       "id": "innovation-direction",
+       "name": "Vision and direction",
+       "levels": [
+        "No clear view of where the technology and science should go; direction is reactive",
+        "Has a general direction but no roadmap the team can build towards",
+        "Sets a clear innovation direction the team understands and builds towards",
+        "Direction is ahead of the market; the team trusts their calls",
+        "Their vision defines the category; others measure themselves against it"
+       ]
+      },
+      {
+       "id": "strategic-prioritisation",
+       "name": "Focus and priorities",
+       "levels": [
+        "Everything is a priority; the company is pulled in many directions",
+        "Makes sensible calls when pushed, but chases the loudest problem",
+        "Picks what matters most for the company and holds the line",
+        "Creates real focus; teams know what to say no to",
+        "Their focus is why Neutreeno outpaces better-funded competitors"
+       ]
+      },
+      {
+       "id": "technical-co-leadership",
+       "name": "Technical leadership and foresight",
+       "levels": [
+        "Engages with technical decisions only on the surface; surprised by market and policy shifts",
+        "Follows technical discussions and big market shifts, but doesn't shape them",
+        "Shapes real technical decisions; positions Neutreeno ahead of market, technology and policy shifts",
+        "Trusted as a technical peer; spots shifts before the market does",
+        "A key reason the company punches above its size and stays ahead"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commercial-investor-leadership",
+     "area": "Skills",
+     "name": "Commercial & Investor Leadership",
+     "traits": [
+      {
+       "id": "revenue-commercial-strategy",
+       "name": "Commercial strategy",
+       "levels": [
+        "No clear view of how Neutreeno makes money; leaves it to others",
+        "Understands the revenue model but doesn't shape it",
+        "Actively shapes how Neutreeno makes money, with the commercial team",
+        "Sharpens pricing, packaging and go-to-market; a real strategic partner",
+        "Their commercial strategy is why growth outperforms similar companies"
+       ]
+      },
+      {
+       "id": "fundraising",
+       "name": "Fundraising and investors",
+       "levels": [
+        "Raises money last-minute; investors are surprised by bad news",
+        "Raises adequately; investor updates are irregular or thin",
+        "Raises well and builds investor relationships early; honest, regular updates with no surprises",
+        "Investors seek them out and back them through hard times",
+        "Their investor relationships give access to capital others don't have"
+       ]
+      },
+      {
+       "id": "financial-stewardship",
+       "name": "Finances and exit",
+       "levels": [
+        "No clear view of runway, burn or exit options; risks found too late",
+        "Basic awareness of runway and burn; rough view of a future exit",
+        "Always knows the financial picture; a clear view of a future exit shapes big decisions",
+        "Spots financial risk early; the board trusts their read on timing and exit",
+        "Trusted completely with the company's finances and long-term outcome"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "external-visibility-storytelling",
+     "area": "Skills",
+     "name": "External Visibility & Storytelling",
+     "traits": [
+      {
+       "id": "public-speaking-talks",
+       "name": "Speaking and presence",
+       "levels": [
+        "Avoids speaking or shows up unprepared; little visible online presence",
+        "Speaks when asked; occasional, inconsistent online presence",
+        "Appears at the right events and online, representing Neutreeno credibly and consistently",
+        "Sought-after speaker; people find Neutreeno through them",
+        "One of the best-known voices for Neutreeno's mission; a growth channel in their own right"
+       ]
+      },
+      {
+       "id": "storytelling-craft",
+       "name": "Telling the story",
+       "levels": [
+        "Neutreeno's story is told inconsistently or inaccurately",
+        "Tells the story accurately, but it doesn't always land",
+        "Tells the story compellingly and keeps improving how they tell it",
+        "People remember how they described Neutreeno long afterwards",
+        "Their story is a reason people invest, join or buy"
+       ]
+      },
+      {
+       "id": "market-positioning",
+       "name": "Market positioning",
+       "levels": [
+        "How the market sees Neutreeno is muddled or left to chance",
+        "Visible, but doesn't shape how the market sees Neutreeno",
+        "Uses visibility on purpose to shape how the market sees Neutreeno",
+        "Shifts how the category talks about Neutreeno; competitors react",
+        "Defines how the market understands Neutreeno's category"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "product": {
+   "name": "Head of Product",
+   "sections": [
+    {
+     "id": "product-strategy-pmf",
+     "area": "Skills",
+     "name": "Product Strategy & PMF",
+     "traits": [
+      {
+       "id": "pmf-stage-thinking",
+       "name": "Finding product-market fit",
+       "levels": [
+        "Iterates slowly; judges fit by feel rather than measurement",
+        "Reasonable pace; tracks some usage but not the right signals",
+        "Iterates fast; tracks and quantifies the signals that show fit",
+        "Finds fit much faster than usual; the team trusts the early signals",
+        "A key reason Neutreeno finds and proves fit faster"
+       ]
+      },
+      {
+       "id": "customer-industry-expertise",
+       "name": "Customer and market insight",
+       "levels": [
+        "Rarely talks to customers or analysts; direction follows the last conversation",
+        "Talks to customers when set up, but a narrow slice; insights not applied",
+        "Talks regularly across customer segments and analysts; applies what they learn",
+        "Their relationships are a real source of insight; the roadmap is better for it",
+        "Their market knowledge and network are a company-wide asset"
+       ]
+      },
+      {
+       "id": "roadmap-prioritisation-with-scarcity",
+       "name": "Doing more with less",
+       "levels": [
+        "Plans as if resources were unlimited; burns runway on scope",
+        "Sensible trade-offs, but sometimes plans like a bigger company",
+        "Ruthless about cutting what isn't needed yet, without slowing down",
+        "Their trade-offs prove right and extend runway",
+        "Sets the company standard for doing more with less"
+       ]
+      },
+      {
+       "id": "sector-expertise-engineering-learning",
+       "name": "Technical and sector knowledge",
+       "levels": [
+        "Makes product decisions without learning from engineering",
+        "Learns from engineering now and then, not systematically",
+        "Learns from engineering on each sector and uses it to shape the product",
+        "Engineering trusts their technical fluency; it shows in the product",
+        "Bridges engineering and market better than anyone"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "product-excellence-execution",
+     "area": "Skills",
+     "name": "Product Excellence & Execution",
+     "traits": [
+      {
+       "id": "best-in-world-ambition",
+       "name": "Quality and ambition",
+       "levels": [
+        "Settles for mediocre because resources are limited; the product is unpleasant to use",
+        "Reasonable quality bar; the product is usable with some friction",
+        "Aims for the best product in the world; customers and colleagues enjoy using it",
+        "Raises what the team believes is possible; customers praise the experience unprompted",
+        "Best-in-class product; a reason customers choose and stay"
+       ]
+      },
+      {
+       "id": "speed-of-iteration",
+       "name": "Speed and AI tooling",
+       "levels": [
+        "Slow releases; doesn't adopt new AI tools",
+        "Normal startup release speed; slow or ad-hoc use of AI tools",
+        "Ships fast and iterates faster; builds the latest AI tools into the product and the team's work",
+        "Ships far faster than the average startup",
+        "Out-ships larger, better-funded competitors"
+       ]
+      },
+      {
+       "id": "resource-constrained-prioritisation",
+       "name": "Trade-offs",
+       "levels": [
+        "Over-builds or under-delivers",
+        "Makes sensible calls on simple trade-offs",
+        "Knows when to push for excellence and when to ship an early version",
+        "Their judgement is trusted without checking",
+        "Doing more with less becomes a hallmark of the product team"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "team-leadership-founder-partnership",
+     "area": "Skills",
+     "name": "Team Leadership & Founder Partnership",
+     "traits": [
+      {
+       "id": "leading-with-limited-resources",
+       "name": "Leading a small team",
+       "levels": [
+        "Runs the small team like a large, specialised one",
+        "Adapts to a small team with some coaching",
+        "The small team performs well above its size",
+        "The team clearly reflects their experience of building lean companies",
+        "Brings rare company-building skill fully to bear"
+       ]
+      },
+      {
+       "id": "founder-proximity-trust",
+       "name": "Working with the founder",
+       "levels": [
+        "Gets defensive or digs in when challenged",
+        "Handles most disagreements; sometimes needs help",
+        "Open and direct; takes disagreement well and knows when to back down",
+        "Disagreements make decisions better",
+        "A true thought partner to the founder"
+       ]
+      },
+      {
+       "id": "leadership-strategic-thinking",
+       "name": "Company strategy and network",
+       "levels": [
+        "Sticks to product; doesn't help with company direction or bring in contacts",
+        "Contributes when invited; makes introductions when asked",
+        "Shapes company direction and fundraising; uses their network to help the company",
+        "Their advice is sought out; their contacts have brought customers, hires or money",
+        "A true co-owner of company direction; their network keeps delivering"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "research": {
+   "name": "Head of Climate Science",
+   "sections": [
+    {
+     "id": "research-innovation-direction",
+     "area": "Skills",
+     "name": "Research & Innovation Direction",
+     "traits": [
+      {
+       "id": "research-innovation-leadership",
+       "name": "Research direction",
+       "levels": [
+        "No clear view of where research should go",
+        "Contributes when asked; supports others' decisions",
+        "Owns the research and innovation direction with the models team",
+        "Their research is well ahead of competitors",
+        "Their direction defines a new approach to decarbonisation"
+       ]
+      },
+      {
+       "id": "academic-to-commercial-translation",
+       "name": "From research to product",
+       "levels": [
+        "Research stays academic and never reaches the product",
+        "Flags useful research but doesn't shape it into direction",
+        "Makes sure cutting-edge research becomes something we can build and ship",
+        "Their research leads to an innovative product people love",
+        "The reason our science becomes a commercial advantage"
+       ]
+      },
+      {
+       "id": "talent-scouting-recruitment",
+       "name": "Talent and funding",
+       "levels": [
+        "Doesn't bring in research talent or grants",
+        "Refers candidates and finds grants when prompted",
+        "Brings in the right research talent and finds grants independently",
+        "Their candidates are consistently strong; grants they win extend our runway",
+        "Their reputation attracts talent and funding others can't get"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "engineering-leadership-team-management",
+     "area": "Skills",
+     "name": "Engineering Leadership & Team Management",
+     "traits": [
+      {
+       "id": "team-leadership-management",
+       "name": "Leading the team",
+       "levels": [
+        "No clear technical direction; the team stalls without them",
+        "Some direction; the team relies on them for routine decisions",
+        "Clear direction and standards; the team works independently despite their part-time hours",
+        "The team handles ambiguity well and performs above its size",
+        "The team is fully self-sufficient and a strength of the company"
+       ]
+      },
+      {
+       "id": "technical-judgement-at-the-top-level",
+       "name": "Big technical decisions",
+       "levels": [
+        "Absent from the hardest decisions",
+        "Weighs in when asked",
+        "Weighs in on the hardest decisions where their experience matters most",
+        "Prevents costly mistakes; resolves product and engineering disagreements well",
+        "Their judgement keeps Neutreeno ahead for years"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "external-voice-thought-leadership",
+     "area": "Skills",
+     "name": "External Voice & Thought Leadership",
+     "traits": [
+      {
+       "id": "talks-public-representation",
+       "name": "Talks and representation",
+       "levels": [
+        "Talks use outdated language about Neutreeno",
+        "Mentions Neutreeno accurately when it comes up",
+        "Always represents Neutreeno's latest work accurately in public",
+        "Their talks generate interest from talent, partners or customers",
+        "One of the best-known voices for Neutreeno's mission"
+       ]
+      },
+      {
+       "id": "thought-leadership-output",
+       "name": "Papers and credibility",
+       "levels": [
+        "No papers or webinars; their profile doesn't help Neutreeno",
+        "Occasional content when prompted",
+        "Drives papers and webinars that make Neutreeno credible to academia, investors and customers",
+        "Their work is widely cited and opens doors for Neutreeno",
+        "Their work is a reference point; Neutreeno's credibility is tied to their reputation"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "carbon-data": {
+   "name": "Carbon Data Engineer",
+   "sections": [
+    {
+     "id": "data-quality-maintenance",
+     "area": "Skills",
+     "name": "Data Quality Maintenance",
+     "traits": [
+      {
+       "id": "audit-readiness",
+       "name": "Audit readiness",
+       "levels": [
+        "No audit preparation; references and versions are unreliable",
+        "Basic records; can support an audit with help",
+        "Databases are audit-ready, with current references and reliable versioning",
+        "Could pass an audit at any time without a scramble",
+        "Our data integrity becomes a selling point"
+       ]
+      },
+      {
+       "id": "data-cleaning",
+       "name": "Clean data",
+       "levels": [
+        "Databases are cluttered with old or unused data",
+        "Cleans data when asked",
+        "Keeps databases clean and archives old data without being asked",
+        "Their standards become the team norm",
+        "Our reference data is a company-wide standard because of them"
+       ]
+      },
+      {
+       "id": "data-quality-validation",
+       "name": "Checking the numbers",
+       "levels": [
+        "Data isn't checked; nobody owns number quality",
+        "Basic checks catch obvious errors",
+        "Checks data systematically against mass and energy balances; owns number quality",
+        "Catches subtle errors; the numbers are trusted completely",
+        "Gives the measurement team industry-leading confidence"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "data-supply-for-measurement-delivery",
+     "area": "Skills",
+     "name": "Data Supply for Measurement Delivery",
+     "traits": [
+      {
+       "id": "lead-time-minimisation",
+       "name": "Getting data in early",
+       "levels": [
+        "The measurement team waits on data",
+        "Gathers data when asked, reasonably quickly",
+        "Gets data ahead of need; automates and improves how data is gathered",
+        "Finds new data sources; speeds up the whole team and opens new sectors",
+        "Nobody can match how fast Neutreeno takes in data"
+       ]
+      },
+      {
+       "id": "data-update-channel",
+       "name": "Keeping the team informed",
+       "levels": [
+        "No visibility of available data; changes land unannounced",
+        "Shares what's available and big changes when asked",
+        "The team always knows what data is available and what has changed",
+        "Their updates are a model; trust in the database is high",
+        "Makes our data the most transparent and trusted in the field"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "data-pipeline-dev-schema-evolution",
+     "area": "Skills",
+     "name": "Data Pipeline Development & Schema Evolution",
+     "traits": [
+      {
+       "id": "data-scraping-for-existing-pipelines",
+       "name": "Pipelines",
+       "levels": [
+        "Pipelines break or go stale; new ones only built after something breaks",
+        "Maintains pipelines with guidance; builds new ones when scoped for them",
+        "Maintains versioned, scheduled pipelines and builds new ones ahead of need with the ML team",
+        "Pipelines are so reliable the ML team barely thinks about them; automation cuts manual work",
+        "Pipelines are a foundation the company scales on for years"
+       ]
+      },
+      {
+       "id": "schema-development-upkeep",
+       "name": "Database design",
+       "levels": [
+        "No ownership of database design; documentation is out of date",
+        "Changes the design when told; updates documentation with reminders",
+        "The go-to expert on database design; keeps documentation current",
+        "Design scales cleanly; documentation is the source of truth",
+        "Their database design becomes the company standard"
+       ]
+      },
+      {
+       "id": "training-data-expertise",
+       "name": "Training data safeguards",
+       "levels": [
+        "Not involved in safeguarding ML training data",
+        "Helps with safeguards when asked",
+        "Defines training data safeguards from carbon and data science angles",
+        "Catches training data risks others miss",
+        "A rare strength in Neutreeno's ML work"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "decarb-model": {
+   "name": "Decarbonisation Model Engineer",
+   "sections": [
+    {
+     "id": "research-innovation",
+     "area": "Skills",
+     "name": "Research & Innovation",
+     "traits": [
+      {
+       "id": "world-class-model-awareness",
+       "name": "Knowing the field",
+       "levels": [
+        "Limited knowledge of leading models, techniques or competitors",
+        "Follows major developments; limited view of competitors",
+        "Deep knowledge of the best models, techniques and competitor approaches",
+        "Spots opportunities before others; competitor insight shapes strategy",
+        "Their knowledge of the field is a cornerstone for Neutreeno"
+       ]
+      },
+      {
+       "id": "research-direction-innovation",
+       "name": "Research direction",
+       "levels": [
+        "Follows direction without shaping it",
+        "Contributes some ideas",
+        "Helps shape the research agenda; separates real techniques from hype",
+        "Co-leads the research agenda; their calls are trusted",
+        "Shapes research direction as much as the Head of Engineering; their calls pay off"
+       ]
+      },
+      {
+       "id": "research-translation",
+       "name": "Applying research",
+       "levels": [
+        "Can't apply current papers; can't manage outside partners",
+        "Applies established methods with guidance; supports partner work",
+        "Adapts state-of-the-art methods without prompting; runs research partnerships well",
+        "Builds new approaches from cutting-edge research; partners deliver better because of them",
+        "Brings features into the product the industry didn't think possible"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "engineering-systems-thinking",
+     "area": "Skills",
+     "name": "Engineering & Systems Thinking",
+     "traits": [
+      {
+       "id": "python-engineering-quality",
+       "name": "Code and architecture",
+       "levels": [
+        "Code is hard to build on; designs pieces in isolation",
+        "Clean, working code with guidance; understands the existing system",
+        "Clean, maintainable code; designs how models, data and infrastructure fit together",
+        "Their code and architecture are the team's reference; they anticipate bottlenecks",
+        "Their standards and architecture give Neutreeno a lasting technical lead"
+       ]
+      },
+      {
+       "id": "model-quality-verification",
+       "name": "Model quality",
+       "levels": [
+        "Models ship without validation; quality issues reach production",
+        "Basic checks against a simple benchmark",
+        "Models are tuned, benchmarked and tested before they ship",
+        "Rigorous, repeatable validation; a high bar on every metric",
+        "Every model that ships can be trusted to be world-class"
+       ]
+      },
+      {
+       "id": "technical-judgement",
+       "name": "Technical judgement",
+       "levels": [
+        "Uses the same approach for every problem",
+        "Sensible build, adapt or buy calls on simple cases",
+        "Knows when to build, adapt or buy",
+        "Their calls save time and give better results",
+        "Their judgement shapes company technology strategy"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "product-deployment-team-leadership",
+     "area": "Skills",
+     "name": "Product Deployment & Team Leadership",
+     "traits": [
+      {
+       "id": "model-feature-deployment",
+       "name": "From research to product",
+       "levels": [
+        "Model improvements rarely reach the product cleanly",
+        "Oversees the path from research to product features",
+        "Owns the model team's features end to end, working closely with product and engineering",
+        "Delivery is fast and predictable; connects research, engineering and product",
+        "Neutreeno ships model features faster than the market expects"
+       ]
+      },
+      {
+       "id": "customer-discovery",
+       "name": "Customer insight",
+       "levels": [
+        "Doesn't talk to customers",
+        "Joins customer calls when invited",
+        "Runs customer interviews with product; turns needs into model features",
+        "Their customer insight shapes the roadmap",
+        "Their insights lead to world-leading model features"
+       ]
+      },
+      {
+       "id": "team-leadership-ownership",
+       "name": "Leading the team",
+       "levels": [
+        "Does the work themselves; the team doesn't own anything",
+        "Assigns work clearly; the team needs regular check-ins",
+        "The team delivers reliably and owns its work",
+        "Develops the team into stronger engineers who own outcomes",
+        "The team owns outcomes fully; the function scales beyond their own hours"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 };

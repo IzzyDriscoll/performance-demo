@@ -5,12 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neutreeno Performance</title>
   <link rel="icon" href="assets/logo-mark.jpg">
+  <!-- Version of the site. When you change any file, bump this AND the ?v= on every
+       stylesheet and script below (search for the old value and replace them all). -->
+  <meta name="app-version" content="2026-12-03.1">
+  <script>
+    // Show a new version straight away: browsers may keep an old copy of the site for up to
+    // 10 minutes, so ask the server for the current page and reload once if it's newer.
+    (function () {
+      if (location.protocol === 'file:' || !window.fetch) return;
+      var mine = document.querySelector('meta[name="app-version"]').content;
+      fetch(location.pathname, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+        var m = html.match(/name="app-version" content="([^"]+)"/);
+        if (!m || m[1] === mine) return;
+        try { if (sessionStorage.getItem('neutreeno-reloaded-for') === m[1]) return; sessionStorage.setItem('neutreeno-reloaded-for', m[1]); } catch (e) { return; }
+        location.reload();
+      }).catch(function () { /* offline: keep what we have */ });
+    })();
+  </script>
   <!-- The design system's typeface is Söhne (licensed, so not bundled here). It is used where installed;
        otherwise Switzer stands in, then system fonts when offline. -->
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script src="theme.js"></script>
-  <script src="gate.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2026-12-03.1">
+  <script src="theme.js?v=2026-12-03.1"></script>
+  <script src="gate.js?v=2026-12-03.1"></script>
 </head>
 <body>
   <div class="signin" id="signin" data-theme="dark">
@@ -72,10 +89,10 @@
   </div>
   <div id="toast" class="toast"></div>
 
-  <script src="data/framework-original.js"></script>
-  <script src="data/framework-simple.js"></script>
-  <script src="data/framework.js"></script>
-  <script src="data/demo-data.js"></script>
-  <script src="app.js"></script>
+  <script src="data/framework-original.js?v=2026-12-03.1"></script>
+  <script src="data/framework-simple.js?v=2026-12-03.1"></script>
+  <script src="data/framework.js?v=2026-12-03.1"></script>
+  <script src="data/demo-data.js?v=2026-12-03.1"></script>
+  <script src="app.js?v=2026-12-03.1"></script>
 </body>
 </html>

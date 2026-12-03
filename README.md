@@ -18,6 +18,9 @@ Use **Light / Dark** at the top to switch colour mode. Your choice is remembered
 
 Changes are saved in your browser only. **Reset demo data** (top banner) puts everything back to the start.
 
+## Publishing a change
+When you change any file, bump the version in `index.html`: the `app-version` line near the top and the `?v=` on every stylesheet and script (they should all match). Visitors then get the new version straight away instead of an old copy their browser kept.
+
 ## What's in the folder
 | File | What it is |
 |---|---|

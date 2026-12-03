@@ -7,6 +7,7 @@
   const LEVELS = FW.levels;
   const STORE = 'neutreeno-performance-demo-v1';
   const OKR_DEMO_VERSION = 3; // bump when the demo OKRs in data/demo-data.js change
+  const SCORECARD_DEMO_VERSION = 3; // bump when people's scorecards (role) in data/demo-data.js change
   const ui = { onlyDiffs: false, okrForm: null, okrTeam: null, meetingDraft: null, fwRole: 'ops' };
   let state = loadState();
   let lastHash = null;
@@ -19,8 +20,10 @@
         // Older saved data has flat goals; swap in the demo OKRs (objectives with key results).
         // Saved data from before OKRs (or with older demo OKRs) gets the current demo OKRs.
         if (!s.objectives || s.okrDemo !== OKR_DEMO_VERSION) { s.objectives = window.buildDemoState(window.FRAMEWORKS.original).objectives; s.okrDemo = OKR_DEMO_VERSION; delete s.goals; }
+        // Someone's scorecard changed: their saved ratings no longer match it, so rebuild the demo people and reviews (OKRs and 1:1s are kept).
+        if (s.scorecardDemo !== SCORECARD_DEMO_VERSION) { const d = window.buildDemoState(window.FRAMEWORKS.original); Object.assign(s, { people: d.people, reviews: d.reviews, outcomes: d.outcomes, scorecardDemo: SCORECARD_DEMO_VERSION }); }
         // Keep job titles, teams and reporting lines in step with the people list, without resetting the demo.
-        s.people.forEach((p) => { const d = window.DEMO_PEOPLE.find((x) => x.id === p.id); if (d) Object.assign(p, { title: d.title, team: d.team, leadId: d.leadId }); });
+        s.people.forEach((p) => { const d = window.DEMO_PEOPLE.find((x) => x.id === p.id); if (d) Object.assign(p, { title: d.title, team: d.team, leadId: d.leadId, reviewerId: d.reviewerId }); });
         localStorage.setItem(STORE, JSON.stringify(s));
         return s;
       }
@@ -28,6 +31,7 @@
     // Built from the original scorecard (which contains every line) so demo reviews are complete in either version.
     const fresh = window.buildDemoState(window.FRAMEWORKS.original);
     fresh.okrDemo = OKR_DEMO_VERSION;
+    fresh.scorecardDemo = SCORECARD_DEMO_VERSION;
     localStorage.setItem(STORE, JSON.stringify(fresh));
     return fresh;
   }
@@ -40,7 +44,10 @@
   const me = () => person(state.viewAs);
   const firstName = (p) => (p ? p.name.split(' ')[0] : '');
   const reportsOf = (id) => state.people.filter((p) => p.leadId === id);
-  const isLead = (id) => reportsOf(id).length > 0;
+  // Who writes someone's team lead review: their team lead, unless they have a named reviewer (the CEO has no team lead).
+  const reviewerOf = (p) => (p ? p.reviewerId || p.leadId : null);
+  const revieweesOf = (id) => state.people.filter((p) => reviewerOf(p) === id);
+  const isLead = (id) => reportsOf(id).length > 0 || revieweesOf(id).length > 0;
   const hasScorecard = (p) => !!(p && p.role);
   // ---- the org tree ----
   const isOps = (id) => !!(person(id) && person(id).opsAccess);
@@ -52,6 +59,8 @@
     return out;
   }
   const isDirectLead = (viewer, emp) => !!(person(emp) && person(emp).leadId === viewer);
+  // The person who writes emp's team lead review and holds their review discussion
+  const isReviewer = (viewer, emp) => !!(person(emp) && reviewerOf(person(emp)) === viewer);
   // Read-only access to someone else's reviews: Ops only. Everyone else sees just their own and their direct reports'.
   const canOversee = (viewer, emp) => viewer !== emp && isOps(viewer);
   const seniorityText = (p) => (p.seniority ? ' · ' + p.seniority : '');
@@ -70,7 +79,7 @@
       const p = person(e);
       r = {
         id: reviewKey(c, e, t), cycleId: c, employeeId: e, type: t,
-        reviewerId: t === 'self' ? e : p.leadId,
+        reviewerId: t === 'self' ? e : reviewerOf(p),
         answers: {}, comments: {}, strengths: ['', '', ''], improvements: ['', '', ''],
         status: 'not_started', submittedAt: null,
       };
@@ -138,7 +147,7 @@
     const e = r.employeeId;
     if (r.reviewerId === v) return true;
     if (e === v) return r.type === 'lead' && outcome(r.cycleId, e).discussed;
-    if (isDirectLead(v, e)) return r.type === 'self' && isSubmitted(r) && isSubmitted(getReview(r.cycleId, e, 'lead'));
+    if (isReviewer(v, e)) return r.type === 'self' && isSubmitted(r) && isSubmitted(getReview(r.cycleId, e, 'lead'));
     if (canOversee(v, e)) return isSubmitted(r);
     return false;
   }
@@ -146,16 +155,16 @@
     const v = state.viewAs;
     const both = isSubmitted(getReview(c, e, 'self')) && isSubmitted(getReview(c, e, 'lead'));
     if (e === v) return both && outcome(c, e).discussed;
-    if (isDirectLead(v, e) || canOversee(v, e)) return both;
+    if (isReviewer(v, e) || canOversee(v, e)) return both;
     return false;
   }
-  // Only the direct team lead runs the review discussion and shares results
-  const canLogDiscussion = (c, e) => isDirectLead(state.viewAs, e) && canCompare(c, e);
+  // Only the reviewer (normally the direct team lead) runs the review discussion and shares results
+  const canLogDiscussion = (c, e) => isReviewer(state.viewAs, e) && canCompare(c, e);
   // Why a read-only viewer can see this person
   function accessReason(e) {
     const v = state.viewAs;
-    if (e === v || isDirectLead(v, e)) return '';
-    if (isOps(v)) return 'You can see this because you have Ops access. You can read submitted reviews; only the team lead writes them and holds the review discussion.';
+    if (e === v || isReviewer(v, e)) return '';
+    if (isOps(v)) return 'You can see this because you have Ops access. You can read submitted reviews; only the team lead (or named reviewer) writes them and holds the review discussion.';
     return '';
   }
 
@@ -250,7 +259,7 @@
     const self = getReview(c.id, p.id, 'self');
     const lead = getReview(c.id, p.id, 'lead');
     const o = outcome(c.id, p.id);
-    const tl = person(p.leadId);
+    const tl = person(reviewerOf(p));
     const idx = stageIndex(c.id, p.id);
 
     const selfBtn = !self || self.status === 'not_started'
@@ -291,7 +300,7 @@
     return `
       <div class="page-head">
         <h1>Hi ${esc(firstName(p))}</h1>
-        <div class="muted">${esc(p.title)} · ${esc(p.seniority)} · ${esc(FW.roles[p.role].name)} scorecard · Team lead: ${esc(tl ? tl.name : '—')}</div>
+        <div class="muted">${esc(p.title)} · ${esc(p.seniority)} · ${esc(FW.roles[p.role].name)} scorecard · ${p.leadId ? 'Team lead' : 'Reviewed by'}: ${esc(tl ? tl.name : '—')}</div>
       </div>
       <div class="card">
         <div class="spread"><h2 style="margin:0">${esc(c.name)} review cycle</h2><span class="chip blue">In progress</span></div>
@@ -327,7 +336,7 @@
 
   // Rows for people you only read (everyone, for Ops)
   function readOnlyRow(rp, c) {
-    const tl = person(rp.leadId);
+    const tl = person(reviewerOf(rp));
     const who = `<td><b>${esc(rp.name)}</b><div class="muted small">${esc(rp.title)}${esc(seniorityText(rp))}</div></td><td class="small">${esc(tl ? tl.name : '—')}</td>`;
     if (!hasScorecard(rp)) return `<tr>${who}<td colspan="4" class="muted small">No scorecard for this role yet</td></tr>`;
     const self = getReview(c.id, rp.id, 'self');
@@ -346,7 +355,7 @@
       <td><div class="row">${links || '<span class="muted small">Nothing submitted yet</span>'}</div></td>
     </tr>`;
   }
-  const readOnlyHead = '<tr><th>Person</th><th>Team lead</th><th>Self-review</th><th>Team lead review</th><th>Overall</th><th></th></tr>';
+  const readOnlyHead = '<tr><th>Person</th><th>Reviewer</th><th>Self-review</th><th>Team lead review</th><th>Overall</th><th></th></tr>';
   const openRolesUnder = (ids) => (state.openRoles || []).filter((r) => ids.includes(r.leadId));
   function openRolesCard(roles) {
     if (!roles.length) return '';
@@ -360,8 +369,10 @@
     const v = me();
     const c = openCycle();
     const reps = reportsOf(v.id);
-    const rows = reps.map((rp) => {
-      const who = `<td><b>${esc(rp.name)}</b><div class="muted small">${esc(rp.title)}${esc(seniorityText(rp))}</div></td>`;
+    const extra = revieweesOf(v.id).filter((p) => p.leadId !== v.id); // e.g. the CEO, reviewed by the Ops & Finance Lead
+    const rows = reps.concat(extra).map((rp) => {
+      const note = extra.includes(rp) ? '<div class="small"><span class="chip">You review them</span></div>' : '';
+      const who = `<td><b>${esc(rp.name)}</b><div class="muted small">${esc(rp.title)}${esc(seniorityText(rp))}</div>${note}</td>`;
       if (!hasScorecard(rp)) return `<tr>${who}<td colspan="5" class="muted small">No scorecard for this role yet</td></tr>`;
       const self = getReview(c.id, rp.id, 'self');
       const lead = getReview(c.id, rp.id, 'lead');
@@ -387,10 +398,10 @@
       </tr>`;
     }).join('');
     return `
-      <div class="page-head"><h1>My team</h1><div class="muted">${esc(c.name)} review cycle · ${reps.length} direct report${reps.length === 1 ? '' : 's'}</div></div>
+      <div class="page-head"><h1>My team</h1><div class="muted">${esc(c.name)} review cycle · ${reps.length} direct report${reps.length === 1 ? '' : 's'}${extra.length ? ` · you also review ${extra.map((x) => esc(x.name)).join(', ')}` : ''}</div></div>
       <div class="notice">How it works: each person fills in their self-review while you fill in your team lead review. Both are due on the same day. Once you've both submitted, open <b>Side by side</b> to see where you disagree and use it as the agenda for your review discussion. Afterwards, log the discussion with the meeting transcript so you can both look back at it.</div>
       <div class="card" style="padding:6px 10px">
-        <div style="padding:14px 10px 4px"><h2 style="margin:0">Direct reports</h2></div>
+        <div style="padding:14px 10px 4px"><h2 style="margin:0">${extra.length ? 'People you review' : 'Direct reports'}</h2></div>
         <table>
           <tr><th>Person</th><th>Self-review</th><th>Your review</th><th>Overall (your review)</th><th>Differences</th><th></th></tr>
           ${rows || '<tr><td colspan="6" class="empty-state">No one reports to you.</td></tr>'}
@@ -404,7 +415,7 @@
   function viewAll() {
     const c = openCycle();
     const v = me();
-    const everyone = state.people.filter((p) => p.id !== v.id && p.leadId);
+    const everyone = state.people.filter((p) => p.id !== v.id && reviewerOf(p));
     const scored = everyone.filter(hasScorecard);
     const count = (fn) => scored.filter(fn).length;
     const selfDone = count((p) => isSubmitted(getReview(c.id, p.id, 'self')));
@@ -413,7 +424,7 @@
     const teams = [...new Set(everyone.map((p) => p.team || 'Team'))];
     return `
       <div class="page-head"><h1>All reviews</h1><div class="muted">${esc(c.name)} review cycle · everyone except you · read-only</div></div>
-      <div class="notice">You have Ops access, so you can read every submitted review to run the cycle. Only each person's team lead writes their team lead review and holds the review discussion.</div>
+      <div class="notice">You have Ops access, so you can read every submitted review to run the cycle. Only each person's team lead (for the CEO, their named reviewer) writes their team lead review and holds the review discussion.</div>
       <div class="grid3">
         <div class="card"><div class="muted small">Self-reviews submitted</div><div style="font-size:32px;color:var(--link)">${selfDone}<span class="muted" style="font-size:16px"> / ${scored.length}</span></div></div>
         <div class="card"><div class="muted small">Team lead reviews submitted</div><div style="font-size:32px;color:var(--link)">${leadDone}<span class="muted" style="font-size:16px"> / ${scored.length}</span></div></div>
@@ -431,7 +442,7 @@
     return `
       <div class="page-head"><h1>Hi ${esc(firstName(p))}</h1><div class="muted">${esc(p.title)}${tl ? ' · Team lead: ' + esc(tl.name) : ''}</div></div>
       <div class="card"><h2>No scorecard for your role yet</h2>
-        <p style="margin:0">Scorecards exist for Operations, Software and Carbon roles so far. Yours will appear here once it's added. In the meantime you can use OKRs and 1:1 notes.</p></div>`;
+        <p style="margin:0">Scorecards exist for Operations, Software, Carbon, Product, Climate Science and leadership roles so far. Yours will appear here once it's added. In the meantime you can use OKRs and 1:1 notes.</p></div>`;
   }
   function countDiffs(p, self, lead) {
     let diff = 0, big = 0, total = 0;
@@ -451,7 +462,7 @@
     if (!r) return notFound();
     if (!canView(r)) {
       const v = state.viewAs, e = r.employeeId;
-      const related = e === v || isDirectLead(v, e) || canOversee(v, e);
+      const related = e === v || isReviewer(v, e) || canOversee(v, e);
       return `<div class="card empty-state">${related ? "You can't see this review yet." : `You can't see ${esc(person(e).name)}'s reviews.`}</div>`;
     }
     const p = person(r.employeeId);
@@ -541,7 +552,7 @@
   function viewCompare(c, e) {
     const p = person(e);
     if (!p || !cycleById(c)) return notFound();
-    const related = e === state.viewAs || isDirectLead(state.viewAs, e) || canOversee(state.viewAs, e);
+    const related = e === state.viewAs || isReviewer(state.viewAs, e) || canOversee(state.viewAs, e);
     if (!related) return `<div class="card empty-state">You can't see ${esc(p.name)}'s reviews.</div>`;
     if (!canCompare(c, e)) return `<div class="card empty-state">The side-by-side view opens once both reviews are submitted${e === state.viewAs ? ' and you\'ve had your review discussion' : ''}.</div>`;
     const self = getReview(c, e, 'self');
@@ -549,7 +560,7 @@
     const ss = scoreReview(p, self.answers);
     const ls = scoreReview(p, lead.answers);
     const o = outcome(c, e);
-    const tl = person(p.leadId);
+    const tl = person(reviewerOf(p));
     const viewerIsLead = canLogDiscussion(c, e);
     const cyc = cycleById(c);
     const d = countDiffs(p, self, lead);
@@ -621,7 +632,7 @@
     return `
       <div class="page-head spread">
         <div><h1>${esc(p.name)}: side by side</h1>
-          <div class="muted">${esc(cyc.name)} · ${esc(p.title)} · ${esc(p.seniority)} · Team lead: ${esc(tl.name)}</div></div>
+          <div class="muted">${esc(cyc.name)} · ${esc(p.title)} · ${esc(p.seniority)} · ${p.leadId ? 'Team lead' : 'Reviewed by'}: ${esc(tl.name)}</div></div>
         ${o.discussed ? `<span class="chip green">Discussed${o.date ? ' ' + fmtDate(o.date) : ''}</span>` : '<span class="chip">Discussion not held yet</span>'}
       </div>
       ${accessReason(e) ? `<div class="notice">${accessReason(e)}</div>` : ''}
@@ -965,7 +976,7 @@ ${L}: I will get you a decision by the end of next week.`;
       save(); render();
     } else if (a === 'open-review') {
       const target = person(el.dataset.e);
-      const mayWrite = hasScorecard(target) && (el.dataset.t === 'self' ? el.dataset.e === state.viewAs : isDirectLead(state.viewAs, el.dataset.e));
+      const mayWrite = hasScorecard(target) && (el.dataset.t === 'self' ? el.dataset.e === state.viewAs : isReviewer(state.viewAs, el.dataset.e));
       if (!mayWrite) return;
       const rv = ensureReview(el.dataset.c, el.dataset.e, el.dataset.t);
       save();

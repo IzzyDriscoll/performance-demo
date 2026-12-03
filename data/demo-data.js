@@ -4,9 +4,10 @@
 // Mirrors the shape of the real Neutreeno org chart (November 2026), with made-up names.
 // team: groups people in the "Viewing as" list. opsAccess: can see every submitted review (runs the cycle).
 // role: which scorecard they use (null = no scorecard for that role yet).
+// reviewerId: who writes their team lead review when they have no team lead (the CEO is reviewed by the Ops & Finance Lead).
 // updatesOwnOkrs: may update their own key results (normally only their lead can). The CEO always can.
 window.DEMO_PEOPLE = [
-  { id: 'daniel', name: 'Daniel Reyes',    title: 'CEO & Founder',                       team: 'Research',        role: null,       seniority: null,     leadId: null },
+  { id: 'daniel', name: 'Daniel Reyes',    title: 'CEO & Founder',                       team: 'Research',        role: 'ceo',      seniority: 'Lead',   leadId: null,     reviewerId: 'maya' },
   // Operations
   { id: 'maya',   name: 'Maya Okafor',     title: 'Ops & Finance Lead',                  team: 'Operations',      role: 'ops',      seniority: 'Lead',   leadId: 'daniel', opsAccess: true },
   { id: 'sam',    name: 'Sam Whitfield',   title: 'Ops Specialist / Founding Generalist', team: 'Operations',     role: 'ops',      seniority: 'Junior',    leadId: 'maya',   opsAccess: true },
@@ -15,16 +16,16 @@ window.DEMO_PEOPLE = [
   { id: 'theo',   name: 'Theo Becker',     title: 'Senior Software Engineer',            team: 'Software',        role: 'software', seniority: 'Senior', leadId: 'leo' },
   { id: 'nina',   name: 'Nina Rossi',      title: 'Senior Software Engineer',            team: 'Software',        role: 'software', seniority: 'Senior', leadId: 'leo' },
   // Research
-  { id: 'alan',   name: 'Prof Alan Hughes', title: 'Head of Climate Science (part-time)', team: 'Research',        role: null,       seniority: 'Lead',   leadId: 'daniel', updatesOwnOkrs: true },
+  { id: 'alan',   name: 'Prof Alan Hughes', title: 'Head of Climate Science (part-time)', team: 'Research',        role: 'research', seniority: 'Lead',   leadId: 'daniel', updatesOwnOkrs: true },
   // Engineering (Hannah still reports to Alan)
   { id: 'hannah', name: 'Hannah Kim',      title: 'Climate Systems Engineering Lead',    team: 'Engineering',     role: 'carbon',   seniority: 'Lead',   leadId: 'alan' },
-  { id: 'oliver', name: 'Oliver Grant',    title: 'Decarbonisation Model Engineer',      team: 'Engineering',     role: 'carbon',   seniority: 'Senior', leadId: 'hannah' },
-  { id: 'zara',   name: 'Zara Ahmed',      title: 'Carbon Data Engineer',                team: 'Engineering',     role: 'carbon',   seniority: 'Junior', leadId: 'hannah' },
+  { id: 'oliver', name: 'Oliver Grant',    title: 'Decarbonisation Model Engineer',      team: 'Engineering',     role: 'decarb-model', seniority: 'Senior', leadId: 'hannah' },
+  { id: 'zara',   name: 'Zara Ahmed',      title: 'Carbon Data Engineer',                team: 'Engineering',     role: 'carbon-data', seniority: 'Junior', leadId: 'hannah' },
   { id: 'priya',  name: 'Priya Nair',      title: 'ML Engineer',                         team: 'Engineering',     role: 'software', seniority: 'Mid',    leadId: 'hannah' },
   // Engineering team, but reports straight to the CEO
   { id: 'aisha',  name: 'Aisha Bello',     title: 'Senior Carbon Analyst',               team: 'Engineering',     role: 'carbon',   seniority: 'Senior', leadId: 'daniel' },
   // Product
-  { id: 'elena',  name: 'Elena Novak',     title: 'Head of Product (part-time)',         team: 'Product',         role: null,       seniority: 'Lead',   leadId: 'daniel' },
+  { id: 'elena',  name: 'Elena Novak',     title: 'Head of Product (part-time)',         team: 'Product',         role: 'product',  seniority: 'Lead',   leadId: 'daniel' },
   // Revenue
   { id: 'marcus', name: 'Marcus Hale',     title: 'Revenue Lead (part-time)',            team: 'Revenue',         role: null,       seniority: 'Lead',   leadId: 'daniel' },
   { id: 'jade',   name: 'Jade Thompson',   title: 'Account Executive',                   team: 'Revenue',         role: null,       seniority: 'Mid',    leadId: 'marcus' },
@@ -122,7 +123,7 @@ window.buildDemoState = function (FW) {
     reviews.push({
       id: cycleId + ':' + empId + ':' + type,
       cycleId, employeeId: empId, type,
-      reviewerId: type === 'self' ? empId : p.leadId,
+      reviewerId: type === 'self' ? empId : p.reviewerId || p.leadId,
       answers: ans || {}, comments: {}, strengths: ['', '', ''], improvements: ['', '', ''],
       status, submittedAt: status === 'submitted' ? (cycleId === '2027-02' ? '2027-02-05' : '2026-08-10') : null,
       ...(extra || {}),

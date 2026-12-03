@@ -42,7 +42,8 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const person = (id) => state.people.find((p) => p.id === id);
   const me = () => person(state.viewAs);
-  const firstName = (p) => (p ? p.name.split(' ')[0] : '');
+  // First name, skipping a title such as "Prof" or "Dr" ("Prof Alan Hughes" -> "Alan")
+  const firstName = (p) => (p ? p.name.split(' ').find((w) => !/^(Prof|Dr|Mr|Mrs|Ms|Mx)\.?$/i.test(w)) || p.name : '');
   const reportsOf = (id) => state.people.filter((p) => p.leadId === id);
   // Who writes someone's team lead review: their team lead, unless they have a named reviewer (the CEO has no team lead).
   const reviewerOf = (p) => (p ? p.reviewerId || p.leadId : null);

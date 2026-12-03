@@ -7,7 +7,7 @@
   const LEVELS = FW.levels;
   const STORE = 'neutreeno-performance-demo-v1';
   const OKR_DEMO_VERSION = 3; // bump when the demo OKRs in data/demo-data.js change
-  const SCORECARD_DEMO_VERSION = 4; // bump when people's scorecards (role) in data/demo-data.js change
+  const SCORECARD_DEMO_VERSION = 5; // bump when people's scorecards (role) in data/demo-data.js change
   const ui = { onlyDiffs: false, okrForm: null, okrTeam: null, meetingDraft: null, fwRole: 'ops' };
   let state = loadState();
   let lastHash = null;
@@ -21,7 +21,7 @@
         // Saved data from before OKRs (or with older demo OKRs) gets the current demo OKRs.
         if (!s.objectives || s.okrDemo !== OKR_DEMO_VERSION) { s.objectives = window.buildDemoState(window.FRAMEWORKS.original).objectives; s.okrDemo = OKR_DEMO_VERSION; delete s.goals; }
         // Someone's scorecard changed: their saved ratings no longer match it, so rebuild the demo people and reviews (OKRs and 1:1s are kept).
-        if (s.scorecardDemo !== SCORECARD_DEMO_VERSION) { const d = window.buildDemoState(window.FRAMEWORKS.original); Object.assign(s, { people: d.people, reviews: d.reviews, outcomes: d.outcomes, scorecardDemo: SCORECARD_DEMO_VERSION }); }
+        if (s.scorecardDemo !== SCORECARD_DEMO_VERSION) { const d = window.buildDemoState(window.FRAMEWORKS.original); Object.assign(s, { people: d.people, openRoles: d.openRoles, reviews: d.reviews, outcomes: d.outcomes, scorecardDemo: SCORECARD_DEMO_VERSION }); }
         // Keep job titles, teams and reporting lines in step with the people list, without resetting the demo.
         s.people.forEach((p) => { const d = window.DEMO_PEOPLE.find((x) => x.id === p.id); if (d) Object.assign(p, { title: d.title, team: d.team, leadId: d.leadId, reviewerId: d.reviewerId }); });
         localStorage.setItem(STORE, JSON.stringify(s));

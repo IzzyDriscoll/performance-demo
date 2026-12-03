@@ -18,19 +18,22 @@ window.DEMO_PEOPLE = [
   // Research
   { id: 'alan',   name: 'Prof Alan Hughes', title: 'Head of Climate Science (part-time)', team: 'Research',        role: 'research', seniority: 'Lead',   leadId: 'daniel', updatesOwnOkrs: true },
   // Engineering (Hannah still reports to Alan)
-  { id: 'hannah', name: 'Hannah Kim',      title: 'Climate Systems Engineering Lead',    team: 'Engineering',     role: 'carbon',   seniority: 'Lead',   leadId: 'alan' },
-  { id: 'oliver', name: 'Oliver Grant',    title: 'Decarbonisation Model Engineer',      team: 'Engineering',     role: 'decarb-model', seniority: 'Senior', leadId: 'hannah' },
+  { id: 'hannah', name: 'Hannah Kim',      title: 'Climate Systems Engineering Lead',    team: 'Engineering',     role: 'climate-systems-lead',   seniority: 'Lead',   leadId: 'alan' },
+  { id: 'oliver', name: 'Oliver Grant',    title: 'Decarbonisation Model Engineer',      team: 'Engineering',     role: null,           seniority: 'Senior', leadId: 'hannah' },
   { id: 'zara',   name: 'Zara Ahmed',      title: 'Carbon Data Engineer',                team: 'Engineering',     role: 'carbon-data', seniority: 'Junior', leadId: 'hannah' },
+  { id: 'sofia',  name: 'Sofia Lindqvist', title: 'Decarbonisation Model Engineer',      team: 'Engineering',     role: null,           seniority: 'Mid', leadId: 'hannah' },
+  { id: 'kwame',  name: 'Kwame Asante',    title: 'Carbon Analysis Engineer',            team: 'Engineering',     role: 'carbon',   seniority: 'Mid',    leadId: 'hannah' },
   { id: 'priya',  name: 'Priya Nair',      title: 'ML Engineer',                         team: 'Engineering',     role: 'software', seniority: 'Mid',    leadId: 'hannah' },
   // Engineering team, but reports straight to the CEO
   { id: 'aisha',  name: 'Aisha Bello',     title: 'Senior Carbon Analyst',               team: 'Engineering',     role: 'carbon',   seniority: 'Senior', leadId: 'daniel' },
   // Product
   { id: 'elena',  name: 'Elena Novak',     title: 'Head of Product (part-time)',         team: 'Product',         role: 'product',  seniority: 'Lead',   leadId: 'daniel' },
+  { id: 'mei',    name: 'Mei Tanaka',      title: 'Founding UX Designer',                team: 'Product',         role: null,       seniority: 'Mid',    leadId: 'elena' },
   // Revenue
-  { id: 'marcus', name: 'Marcus Hale',     title: 'Revenue Lead (part-time)',            team: 'Revenue',         role: null,       seniority: 'Lead',   leadId: 'daniel' },
+  { id: 'marcus', name: 'Marcus Hale',     title: 'Head of Revenue (part-time)',         team: 'Revenue',         role: null,       seniority: 'Lead',   leadId: 'daniel' },
   { id: 'jade',   name: 'Jade Thompson',   title: 'Account Executive',                   team: 'Revenue',         role: 'ae',       seniority: 'Mid',    leadId: 'marcus' },
   { id: 'felipe', name: 'Felipe Duarte',   title: 'Account Executive',                   team: 'Revenue',         role: 'ae',       seniority: 'Mid',    leadId: 'marcus' },
-  { id: 'fatima', name: 'Fatima Rahman',   title: 'Customer Success Lead',               team: 'Revenue',         role: 'cs',       seniority: 'Senior', leadId: 'marcus' },
+  { id: 'fatima', name: 'Fatima Rahman',   title: 'Customer Success Lead',               team: 'Revenue',         role: 'cs',       seniority: 'Lead',   leadId: 'marcus' },
   { id: 'ryan',   name: 'Ryan Patel',      title: 'BDR',                                 team: 'Revenue',         role: null,       seniority: 'Junior', leadId: 'jade' },
   { id: 'chloe',  name: 'Chloe Martin',    title: 'BDR',                                 team: 'Revenue',         role: null,       seniority: 'Junior', leadId: 'jade' },
   { id: 'owen',   name: 'Owen Price',      title: 'BDR',                                 team: 'Revenue',         role: null,       seniority: 'Junior', leadId: 'felipe' },
@@ -39,10 +42,9 @@ window.DEMO_PEOPLE = [
 
 // Roles we're hiring for, shown on the team lead's page.
 window.DEMO_OPEN_ROLES = [
-  { id: 'open1', title: 'Decarbonisation Model Engineer', leadId: 'hannah' },
-  { id: 'open2', title: 'Carbon Analysis Engineer',       leadId: 'hannah' },
-  { id: 'open3', title: 'Founding UX Designer',           leadId: 'elena' },
   { id: 'open4', title: 'Growth Marketing Lead',          leadId: 'daniel' },
+  { id: 'open5', title: 'Senior Full-Stack Software Engineer', leadId: 'leo' },
+  { id: 'open6', title: 'Account Executive',              leadId: 'marcus' },
 ];
 
 window.DEMO_CYCLES = [
@@ -135,7 +137,7 @@ window.buildDemoState = function (FW) {
     maya: { Culture: 2, Deliverables: 2, Skills: 3 }, leo: { Culture: 2, Deliverables: 3, Skills: 3 },
     hannah: { Culture: 2, Deliverables: 2, Skills: 2 }, sam: { Culture: 1, Deliverables: 1, Skills: 1 },
     aisha: { Culture: 2, Deliverables: 2, Skills: 2 }, theo: { Culture: 2, Deliverables: 2, Skills: 2 },
-    nina: { Culture: 1, Deliverables: 1, Skills: 2 }, oliver: { Culture: 2, Deliverables: 2, Skills: 2 },
+    nina: { Culture: 1, Deliverables: 1, Skills: 2 },
     zara: { Culture: 1, Deliverables: 1, Skills: 1 },
   };
   for (const id of Object.keys(past)) {

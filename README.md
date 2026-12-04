@@ -59,7 +59,7 @@ Everyone shares the Culture and Deliverables lines; the Skills lines depend on t
 | Customer Success | Q2 2026 review file, *Commercial* | Fatima |
 
 Only the wording of each level was copied from the review files, never anyone's ratings or feedback. Wording written about one person ("his…") was made neutral ("their…").
-There's no scorecard yet for Decarbonisation Model Engineers, the Founding UX Designer, the Head of Revenue, BDRs or RevOps.
+There's no scorecard yet for Decarbonisation Model Engineers, the Founding UX Designer, the Head of Revenue, ML Engineers, BDRs or RevOps.
 
 ## Review cycle
 - Self-review and team lead review are both due on **7 Feb** (and 7 Aug).

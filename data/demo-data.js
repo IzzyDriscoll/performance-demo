@@ -23,14 +23,14 @@ window.DEMO_PEOPLE = [
   { id: 'zara',   name: 'Zara Ahmed',      title: 'Carbon Data Engineer',                team: 'Engineering',     role: 'carbon-data', seniority: 'Junior', leadId: 'hannah' },
   { id: 'sofia',  name: 'Sofia Lindqvist', title: 'Decarbonisation Model Engineer',      team: 'Engineering',     role: null,           seniority: 'Mid', leadId: 'hannah' },
   { id: 'kwame',  name: 'Kwame Asante',    title: 'Carbon Analysis Engineer',            team: 'Engineering',     role: 'carbon',   seniority: 'Mid',    leadId: 'hannah' },
-  { id: 'priya',  name: 'Priya Nair',      title: 'ML Engineer',                         team: 'Engineering',     role: 'software', seniority: 'Mid',    leadId: 'hannah' },
+  { id: 'priya',  name: 'Priya Nair',      title: 'ML Engineer',                         team: 'Engineering',     role: null,       seniority: 'Mid',    leadId: 'hannah' },
   // Engineering team, but reports straight to the CEO
   { id: 'aisha',  name: 'Aisha Bello',     title: 'Senior Carbon Analyst',               team: 'Engineering',     role: 'carbon',   seniority: 'Senior', leadId: 'daniel' },
   // Product
   { id: 'elena',  name: 'Elena Novak',     title: 'Head of Product (part-time)',         team: 'Product',         role: 'product',  seniority: 'Lead',   leadId: 'daniel' },
   { id: 'mei',    name: 'Mei Tanaka',      title: 'Founding UX Designer',                team: 'Product',         role: null,       seniority: 'Mid',    leadId: 'elena' },
   // Revenue
-  { id: 'marcus', name: 'Marcus Hale',     title: 'Head of Revenue (part-time)',         team: 'Revenue',         role: null,       seniority: 'Lead',   leadId: 'daniel' },
+  { id: 'marcus', name: 'Marcus Hale',     title: 'Head of Revenue',                     team: 'Revenue',         role: null,       seniority: 'Lead',   leadId: 'daniel' },
   { id: 'jade',   name: 'Jade Thompson',   title: 'Account Executive',                   team: 'Revenue',         role: 'ae',       seniority: 'Mid',    leadId: 'marcus' },
   { id: 'felipe', name: 'Felipe Duarte',   title: 'Account Executive',                   team: 'Revenue',         role: 'ae',       seniority: 'Mid',    leadId: 'marcus' },
   { id: 'fatima', name: 'Fatima Rahman',   title: 'Customer Success Lead',               team: 'Revenue',         role: 'cs',       seniority: 'Lead',   leadId: 'marcus' },

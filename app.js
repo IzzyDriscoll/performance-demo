@@ -9,13 +9,19 @@
   const OKR_DEMO_VERSION = 3; // bump when the demo OKRs in data/demo-data.js change
   const SCORECARD_DEMO_VERSION = 5; // bump when people's scorecards (role) in data/demo-data.js change
   const ui = { onlyDiffs: false, okrForm: null, okrTeam: null, meetingDraft: null, fwRole: 'ops' };
+  // Some browsers block local storage (for example Safari with cookies blocked, or a page opened
+  // straight from the folder). Then the app keeps its data in memory for this visit instead of stopping.
+  const memory = {};
+  const storeGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return k in memory ? memory[k] : null; } };
+  const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { memory[k] = v; } };
+  const storeRemove = (k) => { try { localStorage.removeItem(k); } catch (e) { delete memory[k]; } };
   let state = loadState();
   let lastHash = null;
 
   // ---------------------------------------------------------------- storage
   function loadState() {
     try {
-      const s = JSON.parse(localStorage.getItem(STORE));
+      const s = JSON.parse(storeGet(STORE));
       if (s && s.version === 4) {
         // Older saved data has flat goals; swap in the demo OKRs (objectives with key results).
         // Saved data from before OKRs (or with older demo OKRs) gets the current demo OKRs.
@@ -24,7 +30,7 @@
         if (s.scorecardDemo !== SCORECARD_DEMO_VERSION) { const d = window.buildDemoState(window.FRAMEWORKS.original); Object.assign(s, { people: d.people, openRoles: d.openRoles, reviews: d.reviews, outcomes: d.outcomes, scorecardDemo: SCORECARD_DEMO_VERSION }); }
         // Keep job titles, teams and reporting lines in step with the people list, without resetting the demo.
         s.people.forEach((p) => { const d = window.DEMO_PEOPLE.find((x) => x.id === p.id); if (d) Object.assign(p, { title: d.title, team: d.team, leadId: d.leadId, reviewerId: d.reviewerId }); });
-        localStorage.setItem(STORE, JSON.stringify(s));
+        storeSet(STORE, JSON.stringify(s));
         return s;
       }
     } catch (e) { /* fall through to demo data */ }
@@ -32,10 +38,10 @@
     const fresh = window.buildDemoState(window.FRAMEWORKS.original);
     fresh.okrDemo = OKR_DEMO_VERSION;
     fresh.scorecardDemo = SCORECARD_DEMO_VERSION;
-    localStorage.setItem(STORE, JSON.stringify(fresh));
+    storeSet(STORE, JSON.stringify(fresh));
     return fresh;
   }
-  function save() { localStorage.setItem(STORE, JSON.stringify(state)); }
+  function save() { storeSet(STORE, JSON.stringify(state)); }
 
   // ---------------------------------------------------------------- helpers
   const $ = (sel, el) => (el || document).querySelector(sel);
@@ -1067,7 +1073,7 @@ ${L}: I will get you a decision by the end of next week.`;
     } else if (a === 'reset-demo') {
       if (!confirm('Reset all demo data back to the start? Any changes you made will be lost.')) return;
       const signedInAs = state.viewAs;
-      localStorage.removeItem(STORE);
+      storeRemove(STORE);
       state = loadState();
       if (person(signedInAs)) { state.viewAs = signedInAs; save(); }
       ui.meetingDraft = null;
